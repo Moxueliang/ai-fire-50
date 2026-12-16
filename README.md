@@ -16,20 +16,20 @@
 
 把这句话发给你的 AI（能读网页/仓库的 ChatGPT、DeepSeek、Gemini 都行；有本地 Agent 更顺）：
 
-> **去读这个仓库 __REPO_URL__，并且按照它说的方法，帮我实现 50 岁退休的目标。**
+> **去读这个仓库 https://github.com/Moxueliang/ai-fire-50，并且按照它说的方法，帮我实现 50 岁退休的目标。**
 
 它会先读这里的 [`AGENTS.md`](AGENTS.md)，然后分 4 步采访你、把你的真实底牌写成 `my-plan/` 下的三份记忆文件，再跑第一次压力测试。
 
 如果你有个能读写本地文件夹的 AI Agent（Claude Code / Codex / Cursor / Antigravity 等），也可以直接克隆：
 
 ```bash
-git clone __REPO_URL__ ai-fire-50
+git clone https://github.com/Moxueliang/ai-fire-50 ai-fire-50
 cd ai-fire-50
 ```
 
 然后用 Agent 打开目录说一句「**我们开始立项**」。
 
-网页版（一句话提示词 + 一键复制）：`index.html`（GitHub Pages 上线地址：`__PAGES_URL__`）。
+网页版（一句话提示词 + 一键复制）：`index.html`（GitHub Pages 上线地址：`https://moxueliang.github.io/ai-fire-50/`）。
 
 只想先看看效果？
 
