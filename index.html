@@ -200,11 +200,9 @@
 </div>
 
 <script>
-/* 仓库地址：上线前改这一处，整页提示词与链接一起生效 */
+/* 仓库地址：改这一处，整页提示词与链接一起生效 */
 var REPO_URL = "https://github.com/Moxueliang/ai-fire-50";
-var PROMPT = REPO_URL && REPO_URL.indexOf("https://github.com/Moxueliang/ai-fire-50") === -1
-  ? "去读这个仓库 " + REPO_URL + " ，并且按照它说的方法，帮我实现 50 岁退休的目标。"
-  : "去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。";
+var PROMPT = "去读这个仓库 " + REPO_URL + " ，并且按照它说的方法，帮我实现 50 岁退休的目标。";
 
 (function(){
   ["promptLine","promptLine2","promptCard"].forEach(function(id){
@@ -212,7 +210,7 @@ var PROMPT = REPO_URL && REPO_URL.indexOf("https://github.com/Moxueliang/ai-fire
   });
   ["repoLinkTop","repoLinkInline","repoLinkFoot"].forEach(function(id){
     var el=document.getElementById(id);
-    if(el && REPO_URL && REPO_URL.indexOf("https://github.com/Moxueliang/ai-fire-50")===-1) el.href=REPO_URL;
+    if(el && REPO_URL) el.href=REPO_URL;
   });
 })();
 
