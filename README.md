@@ -31,6 +31,8 @@ cd ai-fire-50
 
 网页版（一句话提示词 + 一键复制）：`index.html`（GitHub Pages 上线地址：`https://moxueliang.github.io/ai-fire-50/`）。
 
+> 国内访问 GitHub 慢的话，Gitee 有同一份镜像：<https://gitee.com/paulmark/ai-fire-50> 。
+
 只想先看看效果？
 
 ```bash
