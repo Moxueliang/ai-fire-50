@@ -52,6 +52,7 @@ ai-fire-50/
 ├── AGENTS.md                    # [自动加载] 引导 AI 分 4 步采访你并生成个人账本基线
 ├── prompts/                     # 日常外挂触发器提示词（可单独复制到任意 AI）
 │   ├── 00-bootstrap.md          # 开局总控立项提示词
+│   ├── 01b-baseline-interview.md # 摸底问答（一次一问、答完给反馈，不发表格）
 │   ├── 01-audit-pitch.md        # 卖方理财 / 香港分红险计划书纯买方扒皮
 │   ├── 02-anti-panic.md         # 暴跌恐慌 / 暴涨手痒「冷却」提示词
 │   └── 03-second-act.md         # 下半场 2 小时项目提前排练
@@ -103,6 +104,7 @@ my-plan/
 
 | 时刻 | 口令 | 文件 |
 |---|---|---|
+| 刚开始摸底、不知道怎么把自己的账说清楚 | 「我们开始摸底，一次只问一个问题，我答完你复述一遍再问下一个；我发你文件你直接读。」 | [`prompts/01b-baseline-interview.md`](prompts/01b-baseline-interview.md) |
 | 经纪人发来一份计划书 / 网红基金 | 「先读我的账本，站纯买方立场扒四件事：合同保证收益是多少？非保证底层是不是股票？前 8 年退保亏多少？我自己定投 15 年谁划算？」 | [`prompts/01-audit-pitch.md`](prompts/01-audit-pitch.md) |
 | 大跌心慌想割肉 / 眼红想追高 | 「先读我的 AGENTS.md 和 decisions-log.md，别哄我，调出我清醒时写的红线，算一下我乱动这一下的不可逆后果。」 | [`prompts/02-anti-panic.md`](prompts/02-anti-panic.md) |
 | 想提前排练退休后的活法 | 「读我的背景。每天下班能挤 1.5 小时，帮我设计一个零资金风险、30 天能看到第一个正反馈的最小实验。」 | [`prompts/03-second-act.md`](prompts/03-second-act.md) |
