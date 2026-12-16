@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帮我实现 50 岁退休 · 一个正在被 AI 驱逐出职场的程序员</title>
+<meta name="description" content="AI 已经让程序快 100 倍了，那能不能让我提前 10 年、50 岁就退休？一个 41 岁程序员用工程师的方式，把 50 岁退休当成一个要跑十年的设计需求。复制一句话给你的 AI，你也可以开始。">
+<style>
+  :root{
+    --bg:#FAF8F4; --ink:#2B2A28; --muted:#7C7871; --line:#E7E2D8;
+    --accent:#B85C3A; --soft:#F4E7E0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:17px;line-height:1.8;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(184,92,58,.35)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 10px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+  .top a{font-size:13px}
+
+  /* hero */
+  .hero{padding:56px 0 64px}
+  .hero h1{font-size:clamp(28px,6.4vw,40px);line-height:1.35;letter-spacing:-.01em;margin:0 0 28px;font-weight:700}
+  .hero h1 span{display:block}
+  .hero h1 span+span{margin-top:4px}
+  .courage{font-size:clamp(19px,4.4vw,23px);font-weight:600;margin:0 0 6px}
+  .courage .say{display:block;margin-top:6px;color:var(--accent);font-size:clamp(21px,5vw,26px)}
+  .copylab{margin:26px 0 8px;font-size:14px;color:var(--muted)}
+  .promptline{
+    display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:8px;padding:14px 14px 14px 16px;
+  }
+  .promptline code{
+    flex:1 1 320px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13.5px;line-height:1.7;color:var(--ink);word-break:break-word;
+  }
+  .btn-copy{
+    flex:0 0 auto;align-self:center;min-height:44px;padding:0 18px;border:none;border-radius:8px;
+    background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+    transition:opacity .15s;
+  }
+  .btn-copy:hover{opacity:.9}
+  .btn-copy.done{background:#2F7D5B}
+  .down{display:inline-block;margin-top:22px;font-size:14px;color:var(--muted);border:none}
+  .down:hover{color:var(--accent)}
+
+  /* sections */
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(22px,4.6vw,28px);line-height:1.45;margin:0 0 22px;font-weight:700;letter-spacing:-.01em}
+  p{margin:0 0 18px}
+  .muted{color:var(--muted)}
+  .quote{border-left:3px solid var(--line);padding-left:16px;color:var(--muted);font-size:15px}
+
+  /* stat / budget cards */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0 8px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
+  .card .n{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .card .t{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+  @media(min-width:640px){.cards{grid-template-columns:repeat(4,1fr)}}
+
+  /* prompt card */
+  .promptcard{background:var(--soft);border-radius:10px;border-left:4px solid var(--accent);padding:18px 18px 16px;margin:22px 0 14px}
+  .promptcard pre{
+    margin:0 0 14px;white-space:pre-wrap;word-break:break-word;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.75;color:var(--ink);
+  }
+  .hint{font-size:13px;color:var(--muted);line-height:1.65}
+
+  /* steps */
+  .steps{display:grid;gap:10px;margin-top:22px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15.5px}
+  .step b{font-size:15px}
+
+  /* story cards */
+  .story p{margin-bottom:14px}
+  .foot{padding:34px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+  .foot .name{color:var(--ink);font-size:14px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span>黑客松 · 关于 50 岁退休</span>
+    <a id="repoLinkTop" href="#" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+  </div>
+
+  <header class="hero">
+    <h1>
+      <span>这个时代，AI 已经让程序快 100 倍了——</span>
+      <span>那能不能让我提前 10 年，50 岁就退休？</span>
+    </h1>
+
+    <p class="courage">
+      拿出勇气，对你的 AI 说出这句话：
+      <span class="say">「帮我实现 50 岁退休。」</span>
+    </p>
+
+    <p class="copylab">然后，把这一行直接复制给你的 AI：</p>
+    <div class="promptline">
+      <code id="promptLine">去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。</code>
+      <button class="btn-copy" type="button" onclick="copyPrompt(this)">复制</button>
+    </div>
+
+    <a class="down" href="#why">或者，往下读完再决定 ↓</a>
+  </header>
+
+  <section id="why">
+    <h2>然而，这是个复杂问题，并不是一个会话能解决的</h2>
+    <p>你在聊天框里问 AI「怎么规划退休」，它回你一千字正确的套话，你点点头关掉网页。下个月再开一个新窗口，它已经把你忘干净了。</p>
+    <p>所以要的不是一次对话，而是<strong>一个文件夹</strong>：用文档装下大约 <strong>150 个会话</strong>、预计消耗 <strong>10 亿 Token</strong>、持续 <strong>2 年左右</strong>（这是我的经验数字：本地 Agent 模式；只在聊天框里聊大概 0.3 亿）。</p>
+    <p>只有在同一套记忆里被反复追问、修正、推翻、重算，AI 才能搞清楚你的财务状况，也修正你自己的财务认知——然后把你从「63 岁退休」的默认生活轨道，一点一点扳到「50 岁退休」的轨道上。</p>
+    <p>一句话：不是陪你聊一次，是陪你把同一件事做十年。</p>
+
+    <div class="cards" aria-label="工程预算">
+      <div class="card"><div class="n">1 个</div><div class="t">项目文件夹：底数 + 决策日志 + 路线，AI 每次先读它</div></div>
+      <div class="card"><div class="n">约 150 个</div><div class="t">会话：每次只聊一个卡点</div></div>
+      <div class="card"><div class="n">约 10 亿</div><div class="t">Token：本地 Agent 模式经验值（聊天框约 0.3 亿）</div></div>
+      <div class="card"><div class="n">约 2 年</div><div class="t">时间：直到轨道扳过去</div></div>
+    </div>
+  </section>
+
+  <section id="who">
+    <h2>我是一个正在被 AI 驱逐出职场的程序员</h2>
+    <p>41 岁，写代码的。这个时代最确定的一件事，是 AI 正在把写代码这件事变得越来越便宜，我很可能就是被它挤出职场的那批人。</p>
+    <p>既然躲不开，不如反过来用它：我把「50 岁退休」当成一个<strong>设计需求</strong>，用工程师的方式去解——拆需求、划边界条件、搭一个能长期运行的环境、迭代。</p>
+    <p>所以这是一场公开的黑客松：我把自己当第一个参赛者，把架构、文档、提示词全摊在台面上。<br><strong>围观这场黑客松</strong>，你不需要懂代码，甚至不需要懂编程语言。</p>
+  </section>
+
+  <section id="start">
+    <h2>想参与进来，你只需要和你的 AI 说一句话</h2>
+    <p>这一句话里，已经装好了让你这个「AI 神助攻」跑起来需要的一切：</p>
+    <p>
+      · <strong>财务状况和目标的梳理</strong>——它会一个个问你，不用你写长文；<br>
+      · <strong>路线设计</strong>——从 63 岁退休的默认轨道，扳到 50 岁退休的轨道；<br>
+      · <strong>持续十年以上、AI 对同一话题不失忆的会话环境</strong>——一个文件夹、几份文件，换对话、换 AI 都不掉线。
+    </p>
+
+    <div class="steps">
+      <div class="step"><b>1 ·</b> 复制上面的那句提示词（或文末那条）</div>
+      <div class="step"><b>2 ·</b> 打开你常用的 AI（ChatGPT / DeepSeek / Gemini / 豆包都行），<b>新开一个对话</b>，粘贴发送</div>
+      <div class="step"><b>3 ·</b> 它会开始一个个问你问题，然后帮你写出<b>你自己的</b>那份底数和路线</div>
+    </div>
+  </section>
+
+  <section id="prompt">
+    <h2>这句神奇的提示词</h2>
+    <div class="promptcard">
+      <pre id="promptCard">去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。</pre>
+      <button class="btn-copy" type="button" onclick="copyPrompt(this)">点一下复制这句话</button>
+      <p class="hint" style="margin-top:12px">粘贴给你的 AI，按它问的回答就行。<br>你只需要这一句——剩下的（问你什么、写哪几份文件、算什么数）仓库里的说明会替你告诉 AI。</p>
+    </div>
+    <p class="hint">想先看看仓库长什么样：<a id="repoLinkInline" href="#" target="_blank" rel="noopener">GitHub 仓库 ↗</a></p>
+  </section>
+
+  <section id="me" class="story">
+    <h2>我是谁：我和你一样</h2>
+    <p>41 岁，在广州写代码，带俩娃。</p>
+    <p>到手一年 26 万，一家人花 10 万，攒下 16 万：8 万交三份增额寿（最晚一份要交到 55 岁），8 万定投指数和基金。房贷月供 1000 块，两边老人都有退休金，家里那位自己挣钱自己花。</p>
+    <p>账上看着有 77 万，真能马上拿出来救急的活钱只有 20 多万。</p>
+    <p>把账摊开重算了一遍：要是 43 岁突然没了工资，一年照样得掏 19.2 万（养娃 + 8 万保费 + 自缴社保），活钱能撑 13.8 个月。</p>
+    <p>在推上刷了一圈聊退休的，要么是海外大包聊 401k，要么是单身没娃攒够一两百万随时走人。像我这种拖着俩娃、套着期交保单、在国内 1 字头利率里算账的普通样本，几乎没有。找不到，就自己算，顺手摊开给你看。</p>
+    <p>我也算错过：拿全收益指数回测，又把股息率叠了一遍，年化虚高 4.5%，对着屏幕白乐了好几天。</p>
+
+    <div class="cards">
+      <div class="card"><div class="n">41 岁</div><div class="t">程序员 · 俩娃</div></div>
+      <div class="card"><div class="n">16 万/年</div><div class="t">一年攒下的（8 万保费 + 8 万定投）</div></div>
+      <div class="card"><div class="n">77 万 → 20 多万</div><div class="t">账面资产 vs 随时能动的活钱</div></div>
+      <div class="card"><div class="n">13.8 个月</div><div class="t">明天断薪，活钱能撑多久</div></div>
+    </div>
+  </section>
+
+  <section id="again">
+    <h2>现在就开始</h2>
+    <p>如果你也四十上下、拖着家、看着「63 岁」这个默认数字有点不甘心——那现在就拿出勇气，对你的 AI 说出那句话：</p>
+    <p class="courage" style="margin-bottom:22px"><span class="say" style="margin-top:0">「帮我实现 50 岁退休。」</span></p>
+    <p>不用等我，也不用懂代码。算出你自己的数字以后，欢迎回来骂我算得不对——这比我一个人算有意思多了。</p>
+
+    <div class="promptline">
+      <code id="promptLine2">去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。</code>
+      <button class="btn-copy" type="button" onclick="copyPrompt(this)">复制</button>
+    </div>
+    <p class="hint" style="margin-top:10px">点一下即复制到剪贴板；不弹窗、不跳转。</p>
+  </section>
+
+  <footer class="foot">
+    <div class="name">程序员熊子峰 · X</div>
+    <p style="margin:0 0 8px">这里不荐股、不择时、不卖保险，也不构成任何财务建议。页面上的数字来自我自己的账本，你的数字只在你和你的 AI 之间。</p>
+    <p style="margin:0">GitHub 仓库 ↗：<a id="repoLinkFoot" href="#" target="_blank" rel="noopener">查看代码与提示词</a>　·　v0.1 · 2026-12</p>
+  </footer>
+
+</div>
+
+<script>
+/* 仓库地址：上线前改这一处，整页提示词与链接一起生效 */
+var REPO_URL = "__REPO_URL__";
+var PROMPT = REPO_URL && REPO_URL.indexOf("__REPO_URL__") === -1
+  ? "去读这个仓库" + REPO_URL + "，并且按照它说的方法，帮我实现 50 岁退休的目标。"
+  : "去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。";
+
+(function(){
+  ["promptLine","promptLine2","promptCard"].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.textContent=PROMPT;
+  });
+  ["repoLinkTop","repoLinkInline","repoLinkFoot"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el && REPO_URL && REPO_URL.indexOf("__REPO_URL__")===-1) el.href=REPO_URL;
+  });
+})();
+
+function copyPrompt(btn){
+  var text = PROMPT;
+  function done(){
+    var old = btn.textContent;
+    btn.textContent = "已复制 ✓";
+    btn.classList.add("done");
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+  } else { fallback(text); done(); }
+}
+function fallback(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
