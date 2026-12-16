@@ -50,6 +50,7 @@ python3 simulator/stress_test.py examples/xiongzifeng-41-2kids/profile.json --cr
 ai-fire-50/
 ├── README.md                    # 你正在看的这份
 ├── AGENTS.md                    # [自动加载] 引导 AI 分 4 步采访你并生成个人账本基线
+├── QUESTIONS.md                 # 问题清单：提出—思考—回答（为什么国内少人谈 FIRE、没有 3.5% 保单拿什么当池子…）
 ├── prompts/                     # 日常外挂触发器提示词（可单独复制到任意 AI）
 │   ├── 00-bootstrap.md          # 开局总控立项提示词
 │   ├── 01b-baseline-interview.md # 摸底问答（一次一问、答完给反馈，不发表格）
@@ -148,6 +149,10 @@ my-plan/
 - 模拟器漏了哪种真实风险（医疗大额支出、失业金、房贷重定价、孩子留学换汇）？
 
 提 Issue 或者来 X（`@程序员熊子峰`）评论区把 bug 甩过来。
+
+## 八、问题清单
+
+这个项目的发问比答案更重要。[`QUESTIONS.md`](QUESTIONS.md) 里按「提出 — 思考 — 回答」记着一串还没想透的问题：为什么国内很少有人谈 FIRE、没有 3.5% 的保单拿什么当池子、4% 法则在中国还成立吗、延迟退休后的 13 年空窗怎么办……欢迎带着你自己的数来 Issue 里推翻。
 
 ## License
 
