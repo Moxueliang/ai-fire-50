@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-fire-50 · 和 AI 一起设计你的 50 岁退休工程</title>
+<style>
+  :root{
+    --bg:#faf8f4; --card:#ffffff; --ink:#2b2a28; --muted:#7c7871;
+    --line:#e7e2d8; --accent:#b85c3a; --accent-soft:#f4e7e0;
+    --good:#2f7d5b; --bad:#b83a3a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171614; --card:#201f1c; --ink:#e9e5dd; --muted:#a09a90;
+      --line:#33302b; --accent:#e08a63; --accent-soft:#3a2a22;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.65; font-size:15px;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:24px;margin:0 0 6px;letter-spacing:.5px}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .tabs{display:flex;gap:6px;margin:22px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{
+    border:none;background:none;color:var(--muted);font:inherit;font-size:14px;
+    padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer;
+  }
+  .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+  .panel{display:none}
+  .panel.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+  .card h2{font-size:15px;margin:0 0 12px;letter-spacing:.3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px 16px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  input[type=number]{
+    font:inherit;font-size:14px;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%;
+  }
+  input[type=number]:focus{outline:none;border-color:var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button.act{
+    font:inherit;font-size:14px;border:1px solid var(--accent);background:var(--accent);
+    color:#fff;border-radius:8px;padding:8px 18px;cursor:pointer;
+  }
+  button.act.ghost{background:none;color:var(--accent)}
+  button.act:active{transform:translateY(1px)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+  .res .box{border:1px solid var(--line);border-radius:10px;padding:14px}
+  .res .k{font-size:12.5px;color:var(--muted)}
+  .res .v{font-size:24px;font-weight:700;margin:2px 0;letter-spacing:-.5px}
+  .res .v.good{color:var(--good)} .res .v.bad{color:var(--bad)}
+  .res .s{font-size:12.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+  th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:500;font-size:12.5px}
+  tr.neg td{color:var(--bad)}
+  pre.prompt{
+    white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12.8px;line-height:1.6;margin:10px 0 0;
+  }
+  .phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .phead h2{margin:0}
+  button.copy{font:inherit;font-size:12.5px;border:1px solid var(--line);background:none;color:var(--accent);
+    border-radius:7px;padding:4px 12px;cursor:pointer}
+  .foot{font-size:12.5px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+  code{background:var(--accent-soft);color:var(--ink);padding:1px 5px;border-radius:4px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>和 AI 一起设计你的 50 岁退休工程 · v0.1</h1>
+  <p>断薪冲击、空窗缺口、蒙特卡洛压力测试，全部在你这台设备上本地计算，不上传任何数据。</p>
+</header>
+
+<div class="tabs">
+  <button class="tab on" data-t="sim">① 压力测试</button>
+  <button class="tab" data-t="prompt">② 复制提示词</button>
+  <button class="tab" data-t="about">③ 这是什么</button>
+</div>
+
+<!-- ======================= 压力测试 ======================= -->
+<section class="panel on" id="p-sim">
+  <div class="card">
+    <h2>你的家庭账本基线（已填发起人脱敏样本，请改成你自己的数字）</h2>
+    <div class="grid">
+      <label>当前年龄<input id="age" type="number" value="41"></label>
+      <label>计划停工年龄<input id="stopAge" type="number" value="50"></label>
+      <label>领养老金年龄<input id="pensionAge" type="number" value="63"></label>
+      <label>模拟到几岁<input id="endAge" type="number" value="90"></label>
+
+      <label>年收入 · 到手（万元）<input id="income" type="number" step="0.1" value="26"></label>
+      <label>现在年支出（万元）<input id="living" type="number" step="0.1" value="10"></label>
+      <label>停工后年支出（万元）<input id="livingAfter" type="number" step="0.1" value="8.4"></label>
+      <label>年保费（万元）<input id="premium" type="number" step="0.1" value="8"></label>
+      <label>保费交到几岁<input id="premiumUntil" type="number" value="55"></label>
+      <label>自缴社保/年（万元）<input id="social" type="number" step="0.1" value="1.2"></label>
+
+      <label>活钱：股票基金（万元）<input id="liquid" type="number" step="0.1" value="22"></label>
+      <label>3.5% 老账户（万元）<input id="universal" type="number" step="0.1" value="16"></label>
+      <label>锁死保单现价（万元，不可动）<input id="locked" type="number" step="0.1" value="34"></label>
+      <label>保单减保（元/月）<input id="pw" type="number" value="5700"></label>
+      <label>减保开始年龄<input id="pwAge" type="number" value="50"></label>
+      <label>养老金（元/月）<input id="pension" type="number" value="3000"></label>
+
+      <label>股票年化假设 %<input id="mu" type="number" step="0.5" value="7"></label>
+      <label>股票年波动 %<input id="vol" type="number" step="0.5" value="18"></label>
+      <label>通胀 %<input id="infl" type="number" step="0.1" value="2.5"></label>
+      <label>老账户利率 %<input id="urate" type="number" step="0.1" value="3.5"></label>
+      <label>模拟路径数<input id="sims" type="number" value="2000"></label>
+    </div>
+    <div class="row">
+      <button class="act" id="run">跑一遍压力测试</button>
+      <button class="act ghost" id="reset">清空，填我自己的</button>
+    </div>
+    <div class="hint">提示：这里的「活钱」就是明天断薪能立刻变现的钱；锁死的保单现价只体现在「减保月领」里，不参与提款。</div>
+  </div>
+
+  <div class="card" id="outCard" style="display:none">
+    <h2>结果</h2>
+    <div class="res" id="shockBox"></div>
+    <div class="res" id="mcBox"></div>
+    <h2 style="margin-top:20px">空窗缺口明细（停工 → 领养老金）</h2>
+    <table id="gapTable"></table>
+    <div class="hint" id="gapSum"></div>
+  </div>
+</section>
+
+<!-- ======================= 提示词 ======================= -->
+<section class="panel" id="p-prompt">
+  <div class="card">
+    <div class="phead"><h2>00 · 开局总控立项提示词</h2><button class="copy" data-copy="c0">复制</button></div>
+    <pre class="prompt" id="c0">你现在是我的「50 岁退休工程联合架构师」兼「纯买方精算审计员」。
+注意你的立场边界：不要给我灌理财鸡汤，不要推荐具体个股或买卖时机，也不要端着导师架子教训我；请像一个懂精算和工程的老朋友，帮我把「50 岁退休」搭成一套能跨会话长期运行 10-20 年的推进系统。
+
+请不要一次性输出长篇大论，严格按以下 4 步，一步一步向我提问并推进（每步等我回答完再进下一步）：
+
+【第 1 步：盘点我的 AI 与记忆装备】
+先问我：1）平时电脑和手机上主力用哪几个 AI（哪些是大流量不心疼额度的，有没有能读写本地文件的 Agent）？2）手机上习惯用什么记东西（Google Docs / 飞书 / 备忘录 / Obsidian）？
+根据我的回答，帮我定好最适合我的「手机随手记 + 电脑深算账 + 跨会话不失忆」最小文件结构。
+
+【第 2 步：摸清真实家庭底牌（区分活钱与锁死钱）】
+分两轮简短提问，帮我捋清：
+- 年龄、计划停工年龄（以及离领国家养老金差多少年）、家庭支出边界（谁的开销归我管、房贷和老人负担如何）；
+- 每年实际能攒下多少钱、现在分别往哪放；
+- 存量资产里，哪些是「长期锁死动不了或动了极肉疼的」（如未交完的期交保单、高息老账户、自住房），哪些是「明天失业就能随时变现救命的活钱」。
+
+【第 3 步：跑第一次「反直觉压力测试」】
+别按网上「每年平均赚 8% 直线复利」的假象糊弄我。请基于我的底数直接挑刺，帮我算清两个最痛的卡点：
+1）假如明年突然断了工资收入，在不割肉长期锁死资产的前提下，我手头的活钱够硬撑几个月（记得算上刚性保费、养娃和自缴灵活就业社保）？
+2）从计划停工年龄到领国家养老金中间那十几年空窗期，真正的现金流缺口有多大？如果刚停工前三年正好撞上股市连续大跌 30%，我这套结构会不会崩？
+
+【第 4 步：生成长期记忆基线与推进系统】
+把前面聊透的结果，帮我直接生成（或输出供我保存）3 份核心文件：
+1）`AGENTS.md`：包含我的家庭账本固定基线、资产结构、以及我清醒时定下的「反人性纪律红线」（供后续每次新会话自动读取，彻底告别失忆）；
+2）`decisions-log.md`：记下今天第 0 次立项的基准方案与当前最大的 2 个风险隐患；
+3）给我定制一套极简的「评估-执行-推进」触发口令（以后我只有在遇到大额变动、市场暴跌手痒、或想测试下半场新想法时才喊你，平时不搞无意义的月度打卡流水账）。
+
+现在，请直接从【第 1 步】开始问我。</pre>
+  </div>
+
+  <div class="card">
+    <div class="phead"><h2>01 · 卖方计划书扒皮（纯买方立场）</h2><button class="copy" data-copy="c1">复制</button></div>
+    <pre class="prompt" id="c1">先读一下我的 AGENTS.md 底数。刚有经纪人给我推了这份产品/香港保单计划书（附条款或演示表），请站在纯买方立场上帮我扒四件事：
+1）写进合同的保证 IRR 到底是多少，非保证部分底层配的是不是股票？
+2）前 8 年退保亏多少，叠加我现有的刚性支出会不会把我的失业容错率锁死？
+3）如果这笔钱我自己按现有股债比例定投，15 年后扣掉汇率与摩擦成本谁更划算？
+4）什么条件下我才该买它？</pre>
+  </div>
+
+  <div class="card">
+    <div class="phead"><h2>02 · 暴跌恐慌 / 暴涨眼红「防手痒冷却」</h2><button class="copy" data-copy="c2">复制</button></div>
+    <pre class="prompt" id="c2">先读我的 AGENTS.md 和 decisions-log.md。今天市场大跌（或看别人买 XX 翻倍），我现在心态有点崩，特别想停掉定投割肉（或挪一笔钱去追高）。别顺着我哄我，请调出我清醒时写下的纪律红线，帮我算一下我现在如果乱动这一下，对我 50 岁退休的安全垫会造成什么不可逆的后果，把我按住。</pre>
+  </div>
+
+  <div class="card">
+    <div class="phead"><h2>03 · 下半场活法提前排练（今晚八点就开始）</h2><button class="copy" data-copy="c3">复制</button></div>
+    <pre class="prompt" id="c3">读一下我的项目背景。如果我不想干熬到 50 岁才开始生活，现在每天下班后能挤出 1.5 小时，想提前孵化一件「45 岁退下来以后也能接着干、哪怕一个月只挣两三千也开心」的小事。结合我现有的技能和兴趣，帮我设计一个零资金风险、30 天内能看到第一个正反馈的最小实验。</pre>
+  </div>
+</section>
+
+<!-- ======================= 这是什么 ======================= -->
+<section class="panel" id="p-about">
+  <div class="card">
+    <h2>别在聊天框里随口问 AI「我有 50 万怎么规划退休」</h2>
+    <p>AI 秒回一千字正确的套话，你点点头关掉网页——下个月再打开新窗口，它已经彻底失忆了：既不记得你家房贷剩多少，也不记得你上次刚犯过追高的错。</p>
+    <p>要让 AI 真能陪你走十年，缺的不是更聪明的模型，是三样工程底座：<b>盘点手头的大流量 AI 脑子 → 挂上「本地文件夹 + 手机云文档」的长期记忆 → 一套出事才喊它的触发器</b>。</p>
+    <p>这个仓库把这三样都写成了纯文本和零依赖脚本，克隆下来、用一个能读写本地文件夹的 AI Agent 打开，说一句「我们开始立项」就能跑。</p>
+  </div>
+  <div class="card">
+    <h2>这三项测试在测什么</h2>
+    <p><b>1. 断薪冲击</b>：明天就没工资了，在不卖锁死资产的前提下，活钱能硬撑几个月？（算上刚性保费、养娃开销、自缴灵活就业社保）</p>
+    <p><b>2. 空窗缺口</b>：计划停工年龄 → 领养老金年龄，每年真实的现金缺口和累计缺口。</p>
+    <p><b>3. 蒙特卡洛</b>：几千条随机路径跑到设定的年龄，看不破产率和余额分位；还会叠加一遍「停工当年起连跌三年（-30% / -15% / -10%）」的极端情景。</p>
+    <p class="hint">它不预测未来，只用来戳破「每年 8% 直线复利」的幻觉。改一个数字重跑，看哪几项一改就翻车。</p>
+  </div>
+  <div class="card">
+    <h2>边界</h2>
+    <p>这里不荐股、不择时、不卖保险、不给任何具体产品背书，也不做持牌投顾。所有结论都是「拿一套假设跑出来的推演」，不是财务建议。你填的数字全部留在本机，不会发到任何服务器。</p>
+  </div>
+  <div class="foot">
+    MIT License · 命令行版：<code>python3 simulator/stress_test.py examples/xiongzifeng-41-2kids/profile.json --crash</code><br>
+    发起人在 X：<code>@程序员熊子峰</code>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  // ---------- tabs ----------
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.classList.remove("on"); });
+      document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("on"); });
+      t.classList.add("on");
+      document.getElementById("p-" + t.dataset.t).classList.add("on");
+    });
+  });
+
+  // ---------- copy ----------
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var el = document.getElementById(b.dataset.copy);
+      var txt = el.textContent;
+      var done = function(){ var old=b.textContent; b.textContent="已复制"; setTimeout(function(){b.textContent=old;},1200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt); done(); });
+      } else { fallback(txt); done(); }
+    });
+  });
+  function fallback(txt){
+    var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta);
+  }
+
+  // ---------- inputs ----------
+  var F = ["age","stopAge","pensionAge","endAge","income","living","livingAfter","premium",
+           "premiumUntil","social","liquid","universal","locked","pw","pwAge","pension",
+           "mu","vol","infl","urate","sims"];
+  function val(id){
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : 0;
+  }
+  function readProfile(){
+    return {
+      age: val("age"), stopAge: val("stopAge"), pensionAge: val("pensionAge"), endAge: val("endAge"),
+      income: val("income")*1e4, living: val("living")*1e4, livingAfter: val("livingAfter")*1e4,
+      premium: val("premium")*1e4, premiumUntil: val("premiumUntil"), social: val("social")*1e4,
+      liquid: val("liquid")*1e4, universal: val("universal")*1e4, locked: val("locked")*1e4,
+      pw: val("pw")*12, pwAge: val("pwAge"), pension: val("pension")*12,
+      mu: val("mu")/100, vol: val("vol")/100, infl: val("infl")/100, urate: val("urate")/100,
+      sims: Math.max(100, Math.min(50000, Math.round(val("sims"))))
+    };
+  }
+
+  // ---------- model (mirrors simulator/stress_test.py) ----------
+  function outflowAt(p, age){
+    var out = p.livingAfter * Math.pow(1+p.infl, age - p.stopAge);
+    if (age < p.premiumUntil) out += p.premium;
+    if (age < p.pensionAge) out += p.social;
+    return out;
+  }
+  function inflowAt(p, age){
+    var inc = 0;
+    if (age >= p.pwAge) inc += p.pw * Math.pow(1+p.infl, age - p.pwAge);
+    if (age >= p.pensionAge) inc += p.pension * Math.pow(1+p.infl, age - p.pensionAge);
+    return inc;
+  }
+  function shock(p){
+    var out = p.living;
+    if (p.age < p.premiumUntil) out += p.premium;
+    if (p.age < p.pensionAge) out += p.social;
+    var netMonth = (out - inflowAt(p, p.age)) / 12;
+    if (netMonth <= 0) return {out:out, netMonth:netMonth, months:Infinity, monthsAll:Infinity};
+    return {out:out, netMonth:netMonth, months:p.liquid/netMonth, monthsAll:(p.liquid+p.universal)/netMonth};
+  }
+  function gaps(p){
+    var rows=[], sum=0;
+    for (var a=p.stopAge; a<=p.pensionAge; a++){
+      var o=outflowAt(p,a), i=inflowAt(p,a), g=o-i;
+      if (g>0) sum += g;
+      rows.push({age:a, o:o, i:i, g:g});
+    }
+    return {rows:rows, sum:sum};
+  }
+  function gauss(){
+    var u=0,v=0;
+    while(u===0) u=Math.random();
+    while(v===0) v=Math.random();
+    return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+  }
+  function simPath(p, crash){
+    var liquid=p.liquid, universal=p.universal, locked=p.locked;
+    for (var a=p.age; a<p.endAge; a++){
+      var r = p.mu + gauss()*p.vol;
+      if (crash && a===p.stopAge) r = -0.30;
+      else if (crash && a===p.stopAge+1) r = -0.15;
+      else if (crash && a===p.stopAge+2) r = -0.10;
+      liquid *= (1+r);
+      universal *= (1+p.urate);
+      locked *= (1+p.urate);
+      if (a < p.stopAge){
+        var t = Math.pow(1+p.infl, a-p.age);
+        var prem = a < p.premiumUntil ? p.premium : 0;
+        liquid += p.income*t - p.living*t - prem;
+      } else {
+        var gap = outflowAt(p,a) - inflowAt(p,a);
+        if (gap > 0){
+          var pay = Math.min(liquid, gap); liquid -= pay; gap -= pay;
+          if (gap > 0){
+            var pay2 = Math.min(universal, gap); universal -= pay2; gap -= pay2;
+            if (gap > 0) return {ok:false, end:0};
+          }
+        }
+      }
+    }
+    return {ok:true, end: liquid + universal + locked};
+  }
+  function mc(p, crash){
+    var ok=0, ends=[];
+    for (var i=0;i<p.sims;i++){
+      var r = simPath(p, crash);
+      if (r.ok){ ok++; ends.push(r.end); }
+    }
+    ends.sort(function(x,y){return x-y;});
+    function pct(q){
+      if(!ends.length) return 0;
+      var idx = Math.min(ends.length-1, Math.max(0, Math.round(q*(ends.length-1))));
+      return ends[idx];
+    }
+    return {rate: ok/p.sims*100, p10:pct(0.10), p50:pct(0.50), p90:pct(0.90)};
+  }
+
+  // ---------- render ----------
+  function wan(x){ return (x/1e4).toFixed(1) + "万"; }
+  function fmtMonths(m){
+    if (!isFinite(m)) return "无限";
+    return m.toFixed(1) + " 个月";
+  }
+  function box(k, v, s, cls){
+    return '<div class="box"><div class="k">'+k+'</div><div class="v '+(cls||'')+'">'+v+'</div><div class="s">'+(s||'')+'</div></div>';
+  }
+
+  function run(){
+    var p = readProfile();
+    if (!(p.endAge > p.age)) { alert("模拟终止年龄要大于当前年龄"); return; }
+    if (!(p.stopAge >= p.age)) { alert("计划停工年龄不能小于当前年龄"); return; }
+    var s = shock(p);
+    var g = gaps(p);
+    var m1 = mc(p, false);
+    var m2 = mc(p, true);
+
+    var shockCls = s.months < 12 ? "bad" : (s.months < 24 ? "" : "good");
+    document.getElementById("shockBox").innerHTML =
+      box("断薪后年度刚性流出", wan(s.out), "养娃/生活 + 保费 + 自缴社保") +
+      box("只靠活钱能撑", fmtMonths(s.months), "活钱 " + wan(p.liquid), shockCls) +
+      box("再算上 3.5% 老账户", fmtMonths(s.monthsAll), "老账户 " + wan(p.universal), s.monthsAll<24?"bad":"good") +
+      box("空窗期累计缺口", wan(g.sum), p.stopAge + " → " + p.pensionAge + " 岁");
+
+    document.getElementById("mcBox").innerHTML =
+      box("不破产率（常规市场）", m1.rate.toFixed(1)+"%",
+          "P50 余额 " + wan(m1.p50) + " · P10 " + wan(m1.p10),
+          m1.rate >= 95 ? "good" : (m1.rate >= 85 ? "" : "bad")) +
+      box("不破产率（停工撞三年大跌）", m2.rate.toFixed(1)+"%",
+          "P50 余额 " + wan(m2.p50) + " · P10 " + wan(m2.p10),
+          m2.rate >= 95 ? "good" : (m2.rate >= 85 ? "" : "bad")) +
+      box("最惨 10% 路径余额（大跌情景）", wan(m2.p10), "模拟到 " + p.endAge + " 岁");
+
+    var html = "<tr><th>年龄</th><th>年度流出</th><th>年度流入</th><th>缺口</th></tr>";
+    g.rows.forEach(function(r){
+      html += '<tr class="'+(r.g>0?"neg":"")+'"><td>'+r.age+'</td><td>'+wan(r.o)+'</td><td>'+wan(r.i)+'</td><td>'+wan(r.g)+'</td></tr>';
+    });
+    document.getElementById("gapTable").innerHTML = html;
+    document.getElementById("gapSum").textContent =
+      "空窗期累计缺口 " + wan(g.sum) + "；模拟 " + p.sims.toLocaleString() + " 条路径。结果不是预言，是用来戳破「平均年化直线复利」幻觉的压力表。";
+    document.getElementById("outCard").style.display = "block";
+    document.getElementById("outCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  document.getElementById("run").addEventListener("click", run);
+  document.getElementById("reset").addEventListener("click", function(){
+    var defaults = {age:41, stopAge:50, pensionAge:63, endAge:90, income:0, living:0, livingAfter:0,
+      premium:0, premiumUntil:55, social:0, liquid:0, universal:0, locked:0, pw:0, pwAge:50,
+      pension:0, mu:7, vol:18, infl:2.5, urate:3.5, sims:2000};
+    Object.keys(defaults).forEach(function(k){
+      document.getElementById(k).value = defaults[k];
+    });
+    document.getElementById("age").focus();
+  });
+
+  run();
+})();
+</script>
+</body>
+</html>
