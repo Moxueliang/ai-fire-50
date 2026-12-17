@@ -6,7 +6,7 @@
 - **第二层 · 像我一样的别人** —— 没有我手里的牌，还成立吗？
 - **第三层 · 这片土地** —— 中国人为什么不像外国人那么热衷 FIRE？
 
-每一条都按 **提出 — 思考 — 回答** 写：提出说它为什么值得问，思考是拆解和算账，回答是当前的结论（不是定论）。结论可以错，欢迎带着你的数来 Issue 里推翻。
+每一条都按 **提出 — 思考 — 回答** 写：提出说它为什么值得问，思考是拆解和算账，回答是当前的结论（不是定论）。结论可以错，欢迎带着你的数来 Issue 里推翻。问题地图和迭代流程见 [#10](https://github.com/Moxueliang/ai-fire-50/issues/10)，每个问题对应的 Issue 链接见文末。
 
 ---
 
@@ -105,3 +105,18 @@
 **思考**：词决定叙事。一个被贴上「失败」或「丧」的标签的事情，不会有人公开规划它，更不会有人公开记账——于是它永远停留在段子里，而不是变成一个可以讨论、可以复制的方法。
 
 **回答**：把这个词换掉。不说「提前退休」，说「下半场」「换一种活法」「空窗期怎么扛」。让它从炫耀和羞耻之间退回到一个中性的工程问题——这就是这个项目想做的事。
+
+---
+
+## 这些问题已在 GitHub Issues 里继续讨论
+
+每个问题都对应一个 Issue，欢迎带着你自己的数字、踩过的坑和反例，直接到 Issue 里补充或推翻：
+
+- [Q1｜为什么大家都在问「攒多少钱才财务自由」，没人先问「我一年到底需要花多少」？](https://github.com/Moxueliang/ai-fire-50/issues/1)
+- [Q2｜Excel 表也能算账，为什么要把 AI 拉进来？](https://github.com/Moxueliang/ai-fire-50/issues/2)
+- [Q3｜延迟退休到 63 岁，「50 岁退休」到底在退休什么？](https://github.com/Moxueliang/ai-fire-50/issues/3)
+- [Q4｜没有 3.5% 的保险，养老金池子拿什么当？](https://github.com/Moxueliang/ai-fire-50/issues/4)
+- [Q5｜4% 法则在中国还成立吗？我们自己的安全提款率是多少？](https://github.com/Moxueliang/ai-fire-50/issues/5)
+- [Q6｜没有 16 万可攒的人，这套东西跟他有关系吗？](https://github.com/Moxueliang/ai-fire-50/issues/6)
+- [Q7｜中国人为什么不像外国人那么热衷 FIRE？它是不是一个不太可能实现的东西？](https://github.com/Moxueliang/ai-fire-50/issues/7)
+- [Q8｜「提前退休」在中国为什么是失败叙事，不是选择叙事？](https://github.com/Moxueliang/ai-fire-50/issues/8)
