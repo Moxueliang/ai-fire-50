@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="ai-fire-50 品牌 Logo" width="144">
+</p>
+
 # ai-fire-50 · 和 AI 一起设计你的 50 岁退休工程（v0.1）
 
 > 不是理财大师课。是一个 41 岁程序员在自己身上跑的实验：把「50 岁退休」当成一个要跑十年的软件工程，用你手头现成的大流量 AI + 本地文件夹 + 手机云文档，搭一套**跨会话、跨 AI 都不失忆**的私人推进系统。
@@ -9,6 +13,8 @@
 1. **盘点好手头能长期敞开用的「大流量 AI 脑子」**（别聊两句就心疼额度）；
 2. **给它挂上「本地文件夹 + 手机云文档」的长期记忆**（换窗口、换 AI 都不失忆）；
 3. **一套「评估 → 防手痒 → 节点推进」的闭环触发器**（平时不打卡，出事才喊它）。
+
+![为什么单次对话永远算不清退休账：传统聊天模式 vs ai-fire-50 长期工程系统](assets/images/comparison.jpg)
 
 ---
 
@@ -50,6 +56,8 @@ python3 simulator/stress_test.py examples/xiongzifeng-41-2kids/profile.json --cr
 ---
 
 ## 目录结构
+
+![ai-fire-50 跨会话、跨 AI 的长期记忆工程架构](assets/images/architecture.jpg)
 
 ```text
 ai-fire-50/
@@ -135,6 +143,8 @@ my-plan/
 ## 五、发起人样本（脱敏）
 
 `examples/xiongzifeng-41-2kids/` 里是发起人的真实账本：41 岁、俩娃、月供 1000、年薪 30 万（到手 26 万）、一年花 10 万、攒 16 万（8 万期交保费 + 8 万定投）、存量约 77 万（34 万锁在保单现价里、16 万在 3.5% 老账户、20 多万股票基金）。`profile.json` 可直接拿来跑。
+
+![一号脱敏样本：41 岁程序员俩娃家庭的 50 岁退休工程推演](assets/images/sample-case.jpg)
 
 ---
 

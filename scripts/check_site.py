@@ -3,11 +3,12 @@
 """
 ai-fire-50 站点守门校验脚本（纯 Python 3 标准库）
 
-四项自动化校验：
+五项自动化校验：
   1. 站内相对链接、锚点、静态资源完整性与零外部 CDN 依赖检查；
   2. assets/library-data.js 与 doc/ 全部真实 Markdown 文件 100% 一致性检查；
   3. simulator/engine.js（经 Node 执行）与 simulator/stress_test.py 数值与同种子可复现性核对；
-  4. 隐私与合规红线关键词扫描（防止私人家庭底账或荐股/荐基内容泄漏至公开站点）。
+  4. 隐私与合规红线关键词扫描（防止私人家庭底账或荐股/荐基内容泄漏至公开站点）；
+  5. 图片与品牌视觉资产完整性及体积守门检查（HTML img/source/og:image/twitter:image + README.md 本地引用）。
 
 用法：
   python3 scripts/check_site.py
@@ -41,7 +42,12 @@ PUBLIC_WEB_FILES = [
     "assets/site.css",
     "assets/site.js",
     "assets/favicon.svg",
+    "assets/logo.svg",
 ]
+
+PAGES_ORIGIN = "https://moxueliang.github.io/ai-fire-50/"
+MAX_WEBP_BYTES = 400 * 1024
+MAX_RASTER_BYTES = 600 * 1024
 
 # Private family-party/FIRE-50 details & compliance redlines forbidden in public site code
 PRIVACY_PATTERNS = [
@@ -100,6 +106,13 @@ class PageInspector(HTMLParser):
             val = ad.get(attr) or ""
             if val:
                 self.links.append((tag, attr, val))
+        if tag == "source":
+            srcset = ad.get("srcset") or ""
+            if srcset:
+                for entry in srcset.split(","):
+                    url_part = entry.strip().split()[0] if entry.strip() else ""
+                    if url_part:
+                        self.links.append((tag, "srcset", url_part))
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -320,12 +333,102 @@ def check_privacy_and_compliance():
     return errors
 
 
+def _check_image_file_size(abs_path, label, errors):
+    if not os.path.exists(abs_path):
+        errors.append(f"{label} 指向不存在的图片文件：{os.path.relpath(abs_path, ROOT)}")
+        return
+    size = os.path.getsize(abs_path)
+    if size <= 0:
+        errors.append(f"{label} 图片文件为空：{os.path.relpath(abs_path, ROOT)}")
+        return
+    ext = os.path.splitext(abs_path)[1].lower()
+    if ext == ".webp" and size > MAX_WEBP_BYTES:
+        errors.append(f"{label} WebP 体积超限（{size/1024:.1f} KB > {MAX_WEBP_BYTES//1024} KB）：{os.path.relpath(abs_path, ROOT)}")
+    elif ext in (".jpg", ".jpeg", ".png") and size > MAX_RASTER_BYTES:
+        errors.append(f"{label} JPG/PNG 体积超限（{size/1024:.1f} KB > {MAX_RASTER_BYTES//1024} KB）：{os.path.relpath(abs_path, ROOT)}")
+
+
+def check_image_assets():
+    errors = []
+    checked_paths = set()
+
+    # 1) HTML <img>, <source srcset>, og:image, twitter:image
+    for rel in HTML_PAGES:
+        abs_p = os.path.join(ROOT, rel)
+        if not os.path.exists(abs_p):
+            continue
+        p = PageInspector()
+        with open(abs_p, "r", encoding="utf-8") as fh:
+            p.feed(fh.read())
+
+        base_dir = os.path.dirname(abs_p)
+        for tag, attr, raw in p.links:
+            if tag not in ("img", "source"):
+                continue
+            if raw.startswith(("http://", "https://", "data:")):
+                errors.append(f"{rel} 中的 {tag}[{attr}]=\"{raw}\" 不应引用外部或内联图片")
+                continue
+            sp = urlsplit(raw)
+            target_abs = os.path.normpath(os.path.join(base_dir, sp.path))
+            _check_image_file_size(target_abs, f"{rel} {tag}[{attr}]", errors)
+            checked_paths.add(target_abs)
+
+        for meta_key in ("og:image", "twitter:image"):
+            val = p.metas.get(meta_key)
+            if not val:
+                errors.append(f"{rel} 缺少 <meta {meta_key}>")
+                continue
+            if val.startswith(PAGES_ORIGIN):
+                rel_asset = val[len(PAGES_ORIGIN):]
+                target_abs = os.path.normpath(os.path.join(ROOT, rel_asset))
+                _check_image_file_size(target_abs, f"{rel} meta[{meta_key}]", errors)
+                checked_paths.add(target_abs)
+            else:
+                errors.append(f"{rel} 的 {meta_key} 未指向本站 GitHub Pages 资产：{val}")
+
+        if p.metas.get("twitter:card") != "summary_large_image":
+            errors.append(f"{rel} 的 twitter:card 应为 summary_large_image，实测 {p.metas.get('twitter:card')!r}")
+
+    # 2) README.md local image references (Markdown ![alt](path) and HTML <img src="path">)
+    readme_abs = os.path.join(ROOT, "README.md")
+    if not os.path.exists(readme_abs):
+        errors.append("缺少 README.md")
+    else:
+        with open(readme_abs, "r", encoding="utf-8") as fh:
+            readme = fh.read()
+        md_imgs = re.findall(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", readme)
+        html_imgs = re.findall(r"<img\b[^>]*\bsrc=[\"']([^\"']+)[\"']", readme, flags=re.IGNORECASE)
+        all_readme_imgs = md_imgs + html_imgs
+        if not all_readme_imgs:
+            errors.append("README.md 未引用任何本地视觉/品牌图片")
+        for raw in all_readme_imgs:
+            if raw.startswith(("http://", "https://", "data:")):
+                continue
+            sp = urlsplit(raw)
+            target_abs = os.path.normpath(os.path.join(ROOT, sp.path))
+            _check_image_file_size(target_abs, "README.md 图片", errors)
+            checked_paths.add(target_abs)
+
+    # 3) Also enforce size limits on every raster/webp file under assets/
+    assets_dir = os.path.join(ROOT, "assets")
+    for dirpath, _, filenames in os.walk(assets_dir):
+        for fn in filenames:
+            ext = os.path.splitext(fn)[1].lower()
+            if ext in (".webp", ".jpg", ".jpeg", ".png"):
+                abs_f = os.path.join(dirpath, fn)
+                if abs_f not in checked_paths:
+                    _check_image_file_size(abs_f, "assets/ 图片资产", errors)
+
+    return errors
+
+
 def main():
     checks = [
         ("1. 站内链接、锚点与零外部 CDN 检查", check_links_and_assets),
         ("2. library-data.js 与 doc/ 70 篇 100% 同步检查", check_library_sync),
         ("3. simulator/engine.js 与 stress_test.py 数值与可复现核对", check_engine_parity),
         ("4. 隐私与合规红线扫描", check_privacy_and_compliance),
+        ("5. 图片与品牌资产完整性及体积守门检查", check_image_assets),
     ]
 
     all_ok = True
