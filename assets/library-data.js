@@ -86,6 +86,16 @@
           "label": "Q8｜「提前退休」在中国为什么是失败叙事，不是选择叙事？",
           "url": "https://github.com/Moxueliang/ai-fire-50/issues/8",
           "number": 8
+        },
+        {
+          "label": "Q12｜FIRE 古代有吗？——FIRE 有时代性吗，还是换了载体一直存在？",
+          "url": "https://github.com/Moxueliang/ai-fire-50/issues/18",
+          "number": 18
+        },
+        {
+          "label": "Q13｜未来有了超级 AI 和机器人、全民收入（UBI），还需要这样做 FIRE 吗？",
+          "url": "https://github.com/Moxueliang/ai-fire-50/issues/19",
+          "number": 19
         }
       ]
     },

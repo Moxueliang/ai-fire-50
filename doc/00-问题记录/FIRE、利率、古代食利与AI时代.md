@@ -4,7 +4,7 @@
 > 一句话要点：没有3.5%保单的年轻人，还能靠利息生活吗
 
 
-> 来源：熊子峰的提问 + AI 的查证与回答（不作为 GitHub Issue，仅作文档记录）。
+> 来源：熊子峰的提问 + AI 的查证与回答（两个延伸问题已于 2026-12-18 正式拆立为公开 Issue：[#18（Q12｜FIRE 古代有吗？）](https://github.com/Moxueliang/ai-fire-50/issues/18) 与 [#19（Q13｜未来有了超级 AI+UBI 还需要做 FIRE 吗？）](https://github.com/Moxueliang/ai-fire-50/issues/19)）。
 
 ## 问题
 
@@ -84,3 +84,5 @@
 - [Q5｜4% 法则在中国还成立吗？我们自己的安全提款率是多少？](https://github.com/Moxueliang/ai-fire-50/issues/5)
 - [Q7｜中国人为什么不像外国人那么热衷 FIRE？它是不是一个不太可能实现的东西？](https://github.com/Moxueliang/ai-fire-50/issues/7)
 - [Q8｜「提前退休」在中国为什么是失败叙事，不是选择叙事？](https://github.com/Moxueliang/ai-fire-50/issues/8)
+- [Q12｜FIRE 古代有吗？——FIRE 有时代性吗，还是换了载体一直存在？](https://github.com/Moxueliang/ai-fire-50/issues/18)
+- [Q13｜未来有了超级 AI 和机器人、全民收入（UBI），还需要这样做 FIRE 吗？](https://github.com/Moxueliang/ai-fire-50/issues/19)

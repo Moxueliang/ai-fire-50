@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
-<title>开放问题广场（QUESTIONS）· ai-fire-50</title>
-<meta name="description" content="ai-fire-50 开放问题广场：按「我 → 像我一样的别人 → 这片土地」三层辐射展开，收录 Q1–Q11 与 GitHub Issues #1–#14，按提出—思考—未解悬念持续共创。">
+<title>开放问题广场（12 道公开问题 · QUESTIONS）· ai-fire-50</title>
+<meta name="description" content="ai-fire-50 开放问题广场：按「我 → 像我一样的别人 → 这片土地与时代」三层辐射展开，收录 12 道公开问题（Q1–Q13，GitHub Issues #1–#19），按提出—思考—未解悬念持续共创。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="开放问题广场 · ai-fire-50">
-<meta property="og:description" content="延迟退休 13 年空窗、1 字头低利率养老池、4% 法则本土证伪、QDII 溢价与定投时机：带着你的数字来推翻。">
+<meta property="og:title" content="开放问题广场（12 道公开问题）· ai-fire-50">
+<meta property="og:description" content="延迟退休 13 年空窗、1 字头低利率养老池、4% 法则本土证伪、QDII 溢价与定投时机、古代食利考据与 AI/UBI 时代之问：带着你的数字来推翻。">
 <meta property="og:url" content="https://moxueliang.github.io/ai-fire-50/questions.html">
 <meta property="og:image" content="https://moxueliang.github.io/ai-fire-50/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -260,11 +260,11 @@
   <section class="q-hero">
     <div class="eyebrow"><span class="eyebrow__dot"></span>OPEN QUESTIONS · QUESTIONS.MD &amp; GITHUB ISSUES</div>
     <h1>开放问题广场：发问比答案更重要</h1>
-    <p>本页整理自仓库 <code>QUESTIONS.md</code> 与现行公开 Issues（#1–#8、#10、#12、#14），按<strong>「第一层 · 我 → 第二层 · 像我一样的别人 → 第三层 · 这片土地」</strong>三层向外辐射。每条结论都不是定论，欢迎带着你自己的数字、踩过的坑和反例来推翻。</p>
+    <p>本页整理自仓库 <code>QUESTIONS.md</code> 与现行 12 道公开 Issues（#1–#8、#12、#14、#18、#19，总地图 #10），按<strong>「第一层 · 我 → 第二层 · 像我一样的别人 → 第三层 · 这片土地与时代」</strong>三层向外辐射。每条结论都不是定论，欢迎带着你自己的数字、踩过的坑和反例来推翻。</p>
 
     <div class="map-banner">
       <div class="map-banner__text">
-        <strong>📌 问题地图与迭代流程（Issue #10）：</strong>提出问题 → 收集同路人真实做法与反例 → 可验证结论通过 PR 写回 <code>QUESTIONS.md</code> / <code>prompts/</code> / <code>simulator/</code>。
+        <strong>📌 问题地图与迭代流程（GitHub #10 / <a href="https://gitee.com/paulmark/ai-fire-50/issues/IL3N39" target="_blank" rel="noopener">Gitee IL3N39</a>）：</strong>提出问题 → 收集同路人真实做法与反例 → 可验证结论通过 PR 写回 <code>QUESTIONS.md</code> / <code>prompts/</code> / <code>simulator/</code>。
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn--sm" href="https://github.com/Moxueliang/ai-fire-50/issues/10" target="_blank" rel="noopener">查看问题地图 #10 ↗</a>
@@ -279,7 +279,7 @@
         <div class="search-box">
           <span aria-hidden="true" style="color:var(--muted)">⌕</span>
           <label for="qSearch" class="sr-only">搜索问题标题、思考或标签</label>
-          <input id="qSearch" type="search" placeholder="搜索问题（例如：3.5%、空窗、4% 法则、QDII 溢价、低收入、高位…）">
+          <input id="qSearch" type="search" placeholder="搜索问题（例如：3.5%、空窗、4% 法则、QDII 溢价、古代食利、UBI…）">
         </div>
         <div class="pill-bar" id="tierBar" role="group" aria-label="按三层辐射筛选"></div>
       </div>
@@ -332,10 +332,10 @@
   var TIERS = [
     { id: "layer1", title: "第一层 · 我", sub: "这条路径，我凭什么走通？" },
     { id: "layer2", title: "第二层 · 像我一样的别人", sub: "没有我手里的牌，以及遇到真实市场摩擦，还成立吗？" },
-    { id: "layer3", title: "第三层 · 这片土地", sub: "中国人为什么不像外国人那么热衷 FIRE？" }
+    { id: "layer3", title: "第三层 · 这片土地与时代", sub: "本土土壤、跨时代食利史与超级 AI / UBI 未来下，FIRE 还成立吗？" }
   ];
 
-  // Grounded verbatim in QUESTIONS.md (Q1-Q8) + live GitHub Issues (#12 Q9, #14 Q11)
+  // Grounded verbatim in QUESTIONS.md (Q1-Q8, Q12-Q13) + live GitHub Issues (#12 Q9, #14 Q11, #18 Q12, #19 Q13)
   var QUESTIONS = [
     {
       code: "Q1",
@@ -436,6 +436,28 @@
       proposal: "说「财务自由」像炫耀，说「躺平」像认输，说「被裁」像失败——中文里缺少中性的第一人称词来描述「我准备了十年，打算 50 岁停下来」。",
       thinking: "词决定叙事：被贴上失败或炫耀标签的事很难被公开记账和理性讨论，只能停留在情绪段子里。",
       open: "当前结论：换掉标签——不说「提前退休」，说「下半场」「空窗期怎么扛」「把工作变成可选项」，让它回到中性工程问题。"
+    },
+    {
+      code: "Q12",
+      issue: 18,
+      gitee: "IL490S",
+      tier: "layer3",
+      tags: ["时代视角", "1字头利率", "古代食利"],
+      title: "FIRE 古代有吗？——FIRE 有时代性吗，还是换了载体一直存在？",
+      proposal: "3.5% 增额寿已成绝版，2026 年定存步入 1 字头（1.25%）、国债 1.70%、险企上限 2.0%。「用本金生息、不靠日常劳动生活」在古代有先例吗？FIRE 是高利率窗口的产物，还是换了载体一直存在？",
+      thinking: "历史早有同类载体：中国古代买田收租、放贷典当与北宋范氏义庄（延续近九百年）；欧洲中世纪城市年金 renten、1171 年威尼斯 5% 政府债 prestiti、1751 年英国 3% 永续国债 Consols。4% 法则和 3.5% 保单都是特定时代红利，而非 FIRE 本体；利率砍半后纯吃息本金翻倍，1 字头利率下更现实的是「半 FIRE / 多段式 FIRE」。",
+      open: "怎么算解决：整理跨时代资产工具的真实失效条件（通胀/违约/战争/利率下移），沉淀 1 字头利率下不依赖 3.5% 老保单的半 FIRE 多支柱参考基准，回写进 QUESTIONS.md 与压力测试对照模板。"
+    },
+    {
+      code: "Q13",
+      issue: 19,
+      gitee: "IL490T",
+      tier: "layer3",
+      tags: ["AI时代", "UBI", "下半场"],
+      title: "未来有了超级 AI 和机器人、全民收入（UBI），还需要这样做 FIRE 吗？",
+      proposal: "如果未来超级 AI 与人形机器人极大提升生产效率、甚至普遍实行全民基本收入（UBI）或全民分红，普通人今天还有必要这么辛苦地控开支、攒本金、做 FIRE 吗？",
+      thinking: "技术供给丰裕 ≠ 分配自动实现：住房、能源、医疗、教育与「相对位置」不会因算力过剩而免费，AI 产权归属与过渡期岗位冲击时间差是核心变量。更稳妥的三条原则：把 UBI 当额外看涨期权而非今天敢断薪的底牌；守住低固定开支、健康、可迁移技能、分散资产与多元收入；即便 UBI 落地，FIRE 也只是转向 Q8 的「拿回的时间怎么用」。",
+      open: "怎么算解决：形成「AI 过渡期风险清单 vs 个人抗冲击能力清单」（如不把 UBI 计入基线现金流、以低固定支出与可迁移技能作核心缓冲），验证后补充进仓库方法论与 QUESTIONS.md。"
     }
   ];
 
@@ -503,7 +525,12 @@
       html += '<section class="tier-group"><div class="tier-head"><h2>' + esc(tier.title) + "</h2><span>" + esc(tier.sub) + '</span></div><div class="q-list">';
       items.forEach(function (q) {
         var ghUrl = "https://github.com/Moxueliang/ai-fire-50/issues/" + q.issue;
-        var giteeUrl = "https://gitee.com/paulmark/ai-fire-50/issues";
+        var giteeUrl = q.gitee
+          ? "https://gitee.com/paulmark/ai-fire-50/issues/" + q.gitee
+          : "https://gitee.com/paulmark/ai-fire-50/issues";
+        var giteeLabel = q.gitee
+          ? "Gitee Issue " + q.gitee + " ↗"
+          : "Gitee 镜像 Issues ↗";
         var cmtBadge = liveComments[q.issue] !== undefined
           ? '<span class="badge badge--sage tabular">' + liveComments[q.issue] + " 条讨论</span>"
           : '<span class="badge tabular">Issue #' + q.issue + "</span>";
@@ -525,7 +552,7 @@
               '<span style="color:var(--muted)">带着你的数字、反例或验证数据去讨论：</span>' +
               '<div class="q-card__links">' +
                 '<a href="' + ghUrl + '" target="_blank" rel="noopener">GitHub Issue #' + q.issue + " ↗</a>" +
-                '<a href="' + giteeUrl + '" target="_blank" rel="noopener" style="color:var(--ink-2)">Gitee 镜像 Issues ↗</a>' +
+                '<a href="' + giteeUrl + '" target="_blank" rel="noopener" style="color:var(--ink-2)">' + esc(giteeLabel) + "</a>" +
               "</div>" +
             "</div>" +
           "</article>"
