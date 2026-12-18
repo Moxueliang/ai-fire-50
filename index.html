@@ -11,7 +11,11 @@
 <meta property="og:title" content="ai-fire-50 · 和 AI 一起设计你的 50 岁退休工程">
 <meta property="og:description" content="把 50 岁退休当成一个要跑十年的系统工程：本地记忆基线、13 年空窗压力测试、纯买方审计提示词与公开问题广场。">
 <meta property="og:url" content="https://moxueliang.github.io/ai-fire-50/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://moxueliang.github.io/ai-fire-50/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moxueliang.github.io/ai-fire-50/assets/og-cover.jpg">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="stylesheet" href="./assets/site.css">
 <style>
@@ -300,7 +304,12 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-brand" href="./index.html">
-      <span class="site-brand__mark" aria-hidden="true">50</span>
+      <svg class="site-brand__logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+        <path d="M 16.5 49.0 A 23.0 23.0 0 1 1 46.2 14.2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="butt"/>
+        <circle cx="49.2" cy="16.4" r="6.4" fill="#2F6F4E"/>
+        <path d="M 30.0 17.6 C 30.8 23.6 21.0 29.8 21.0 38.4 C 21.0 44.8 24.8 48.8 28.0 51.0 C 26.2 46.8 27.2 42.4 31.0 38.0 C 34.8 33.4 36.8 29.8 36.2 25.0 C 35.6 21.4 33.0 19.0 30.0 17.6 Z" fill="#B55A30"/>
+        <path d="M 39.8 27.4 C 38.4 32.6 35.2 36.6 32.2 40.6 C 29.6 44.0 29.4 48.4 32.0 52.2 C 38.2 48.0 42.8 42.8 42.8 36.6 C 42.8 32.6 41.4 29.6 39.8 27.4 Z" fill="#B55A30"/>
+      </svg>
       <span>ai-fire-50</span>
       <span class="site-brand__tag">开源退休工程</span>
     </a>
@@ -350,6 +359,31 @@
     </div>
   </section>
 
+  <!-- ======================= 0. WHY CHAT FAILS VS SYSTEM ======================= -->
+  <section class="section section--tight" id="comparison">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow"><span class="eyebrow__dot"></span>WHY LONG-TERM ENGINEERING</div>
+        <h2 class="section__title">为什么单次对话算不清退休账？</h2>
+        <p class="section__lead">普通聊天窗口每次重开都会失忆，只吐出套话和固定年化直线复利；把账本底数、翻车日志、买方提示词与 5,000 次蒙特卡洛收进本地文件夹，AI 才能真正陪你把十年工程跑通。</p>
+      </div>
+
+      <figure class="visual-figure">
+        <button class="visual-figure__trigger" type="button" data-lightbox-trigger data-lightbox-title="为什么单次对话永远算不清退休账？" data-lightbox-caption="普通聊天模式（金鱼失忆、空头鸡汤、情绪失控、直线复利幻觉）vs ai-fire-50 长期系统（跨会话本地记忆、决策演进日志、买方防手痒提示词、5,000 次蒙特卡洛压力测试）。" aria-label="放大查看：普通聊天模式与 ai-fire-50 长期工程系统对比图">
+          <picture>
+            <source type="image/webp" srcset="./assets/images/comparison.webp">
+            <img src="./assets/images/comparison.jpg" alt="为什么单次对话永远算不清退休账：传统聊天模式与 ai-fire-50 长期工程系统四维度对比图" width="1344" height="756" loading="lazy" decoding="async">
+          </picture>
+          <span class="visual-figure__hint" aria-hidden="true">点击放大查看 ⤢</span>
+        </button>
+        <figcaption>
+          <span><strong>图 1 · 模式对比</strong>：从「每次重头交底的一次性聊天」切换到「跨会话不失忆的本地退休工程」</span>
+          <span>点击图片可全屏放大 · ESC / 点击遮罩关闭</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ======================= 1. ENGINEERING ARCHITECTURE ======================= -->
   <section class="section" id="architecture">
     <div class="wrap">
@@ -358,6 +392,20 @@
         <h2 class="section__title">这不是一个会话能解决的，是一套要跑十年的本地工程</h2>
         <p class="section__lead">在聊天框里随口问一句「怎么规划退休」，AI 只会回你一千字套话，下个月重开窗口就彻底失忆。要让 AI 真正陪你把生活轨道从 63 岁扳到 50 岁，靠的不是更贵的模型，而是把<strong>记忆底座、摸底协议、触发器与压力测试</strong>沉淀成一个可跨 AI 复用的本地文件夹。</p>
       </div>
+
+      <figure class="visual-figure">
+        <button class="visual-figure__trigger" type="button" data-lightbox-trigger data-lightbox-title="ai-fire-50 · 跨会话、跨 AI 的长期记忆工程架构" data-lightbox-caption="四层本地系统闭环：① 唯一真相源 my-plan/ 私有隔离 → ② 三角色 AI 算力分工 → ③ 5 份买方提示词闭环（含 01b 18 问截图摸底）→ ④ 纯本地 5,000 路径蒙特卡洛与 13 年空窗压力测试校准。" aria-label="放大查看：ai-fire-50 长期记忆工程架构图">
+          <picture>
+            <source type="image/webp" srcset="./assets/images/architecture.webp">
+            <img src="./assets/images/architecture.jpg" alt="ai-fire-50 跨会话跨 AI 的长期记忆工程架构图：唯一真相源 my-plan 私有隔离、三角色 AI 算力分工、5 份买方提示词闭环与纯本地压力测试校准" width="1344" height="756" loading="lazy" decoding="async">
+          </picture>
+          <span class="visual-figure__hint" aria-hidden="true">点击放大查看 ⤢</span>
+        </button>
+        <figcaption>
+          <span><strong>图 2 · 四层工程架构</strong>：本地私有文件夹 <code>my-plan/</code> 驱动三角色 AI、5 份买方提示词与本地压力测试闭环</span>
+          <span>下方保留完整结构化文字拆解</span>
+        </figcaption>
+      </figure>
 
       <div class="arch-wrap">
         <div class="arch-flow" aria-label="AI 退休工程四步闭环架构">
@@ -546,6 +594,20 @@
         <h2 class="section__title">一个拿自己当一号实验体的普通样本（非标准答案）</h2>
         <p class="section__lead">我是一个 41 岁写代码的程序员、带俩娃，正在被 AI 推着重新思考职业寿命。既然市面上多是海外大包或单身样本，我就把自己的脱敏账本摊成 <code>examples/xiongzifeng-41-2kids/profile.json</code>，连同曾经把全收益指数与股息率算重 4.5% 的翻车记录一并公开，供你改造成自己的账本。</p>
       </div>
+
+      <figure class="visual-figure">
+        <button class="visual-figure__trigger" type="button" data-lightbox-trigger data-lightbox-title="一号脱敏样本：41 岁程序员 · 俩娃家庭的 50 岁退休工程推演" data-lightbox-caption="脱敏参数完全公开于 examples/xiongzifeng-41-2kids/profile.json：展示收支储蓄、72 万金融资产活钱/锁死拆分、13.8 个月断薪防线、50→63 岁 13 年空窗接力与 90 岁名义值/实际购买力折现警示。" aria-label="放大查看：一号脱敏样本 50 岁退休工程推演图">
+          <picture>
+            <source type="image/webp" srcset="./assets/images/sample-case.webp">
+            <img src="./assets/images/sample-case.jpg" alt="一号脱敏样本：41 岁程序员俩娃家庭的 50 岁退休工程推演总览与 41 岁至 63 岁时间线" width="1344" height="756" loading="lazy" decoding="async">
+          </picture>
+          <span class="visual-figure__hint" aria-hidden="true">点击放大查看 ⤢</span>
+        </button>
+        <figcaption>
+          <span><strong>图 3 · 一号脱敏样本推演</strong>：严格对齐 <code>examples/xiongzifeng-41-2kids/profile.json</code>，可在工作台一键复现</span>
+          <span>非标准答案，仅作开源方法论脱敏演示</span>
+        </figcaption>
+      </figure>
 
       <div class="sample-grid">
         <div class="card">

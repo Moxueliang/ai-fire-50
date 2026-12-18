@@ -92,10 +92,95 @@
     }
   }
 
+  function initLightbox() {
+    var triggers = document.querySelectorAll("[data-lightbox-trigger]");
+    if (!triggers.length) return;
+
+    var dialog = null;
+    var titleEl = null;
+    var bodyEl = null;
+    var capEl = null;
+
+    function ensureDialog() {
+      if (dialog) return dialog;
+      dialog = document.getElementById("aifireLightbox");
+      if (!dialog) {
+        dialog = document.createElement("dialog");
+        dialog.id = "aifireLightbox";
+        dialog.className = "lightbox";
+        dialog.setAttribute("closedby", "any");
+        dialog.setAttribute("aria-labelledby", "aifireLightboxTitle");
+        dialog.innerHTML =
+          '<div class="lightbox__bar">' +
+            '<h1 class="lightbox__title" id="aifireLightboxTitle"></h1>' +
+            '<form method="dialog"><button class="lightbox__close" type="submit" autofocus aria-label="关闭放大视图">关闭 ✕</button></form>' +
+          '</div>' +
+          '<div class="lightbox__body" id="aifireLightboxBody"></div>' +
+          '<div class="lightbox__caption" id="aifireLightboxCaption"></div>';
+        document.body.appendChild(dialog);
+      }
+
+      titleEl = dialog.querySelector("#aifireLightboxTitle");
+      bodyEl = dialog.querySelector("#aifireLightboxBody");
+      capEl = dialog.querySelector("#aifireLightboxCaption");
+
+      // Fallback for browsers without native dialog closedby="any" (e.g. Safari)
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        var isOutside = function (ev) {
+          var r = dialog.getBoundingClientRect();
+          return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+        };
+        var pressedOutside = false;
+        dialog.addEventListener("pointerdown", function (ev) {
+          pressedOutside = isOutside(ev);
+        });
+        dialog.addEventListener("pointerup", function (ev) {
+          if (pressedOutside && isOutside(ev)) dialog.close();
+          pressedOutside = false;
+        });
+      }
+
+      dialog.addEventListener("close", function () {
+        dialog.returnValue = "";
+        if (bodyEl) bodyEl.innerHTML = "";
+      });
+
+      return dialog;
+    }
+
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        var img = trigger.querySelector("img");
+        var src = trigger.getAttribute("data-lightbox-src") || (img && (img.currentSrc || img.src)) || "";
+        var title = trigger.getAttribute("data-lightbox-title") || (img && img.alt) || "图片预览";
+        var caption = trigger.getAttribute("data-lightbox-caption") || "";
+        if (!src) return;
+        ensureDialog();
+        bodyEl.innerHTML = "";
+        var lbImg = document.createElement("img");
+        lbImg.className = "lightbox__img";
+        lbImg.id = "aifireLightboxImg";
+        lbImg.src = src;
+        lbImg.alt = (img && img.alt) || title;
+        bodyEl.appendChild(lbImg);
+        titleEl.textContent = title;
+        capEl.textContent = caption;
+        capEl.hidden = !caption;
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+      });
+    });
+  }
+
   function init() {
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.addEventListener("click", toggleTheme);
     });
+
+    initLightbox();
 
     window.addEventListener("storage", function (ev) {
       if (ev.key === "color-scheme") {

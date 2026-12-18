@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ai-fire-50 品牌标识">
+  <rect x="8" y="8" width="496" height="496" rx="64" fill="#FAF7F2" stroke="#E5DFD3" stroke-width="4"/>
+  <g>
+    <path d="M 181.0 311.5 A 112.0 112.0 0 1 1 322.0 139.0" fill="none" stroke="#1C1917" stroke-width="18.5" stroke-linecap="butt"/>
+    <circle cx="339.5" cy="153.5" r="28.5" fill="#2F6F4E"/>
+    <path d="M 248.0 165.0 C 251.5 194.0 205.5 223.5 205.5 266.0 C 205.5 297.5 223.0 318.0 239.0 328.5 C 230.5 307.5 235.0 286.0 252.5 263.5 C 270.5 241.0 279.5 223.5 276.5 200.5 C 274.5 182.5 262.0 171.0 248.0 165.0 Z" fill="#B55A30"/>
+    <path d="M 296.0 212.0 C 289.5 237.5 274.0 257.5 259.5 277.0 C 246.5 294.5 245.5 316.0 258.0 334.5 C 288.5 313.5 311.0 288.5 311.0 257.0 C 311.0 237.5 304.5 222.5 296.0 212.0 Z" fill="#B55A30"/>
+  </g>
+  <text x="256" y="420" text-anchor="middle" fill="#1C1917" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', 'Noto Sans CJK SC', system-ui, sans-serif" font-size="66" font-weight="700" letter-spacing="0.2">ai-fire-50</text>
+</svg>
