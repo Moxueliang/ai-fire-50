@@ -3,236 +3,666 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>帮我实现 50 岁退休 · 一个正在被 AI 驱逐出职场的程序员</title>
-<meta name="description" content="AI 已经让程序快 100 倍了，那能不能让我提前 10 年、50 岁就退休？一个 41 岁程序员用工程师的方式，把 50 岁退休当成一个要跑十年的设计需求。复制一句话给你的 AI，你也可以开始。">
+<meta name="color-scheme" content="light dark">
+<script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+<title>ai-fire-50 · 和 AI 一起设计你的 50 岁退休工程</title>
+<meta name="description" content="AI 已经让程序快 100 倍了，那能不能让我提前 10 年、50 岁就退休？一套开源、纯买方、跨会话不失忆的退休工程框架：三层记忆文件夹 + 5 份买方提示词 + 本地蒙特卡洛压力测试工作台 + 70 篇清洗素材。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ai-fire-50 · 和 AI 一起设计你的 50 岁退休工程">
+<meta property="og:description" content="把 50 岁退休当成一个要跑十年的系统工程：本地记忆基线、13 年空窗压力测试、纯买方审计提示词与公开问题广场。">
+<meta property="og:url" content="https://moxueliang.github.io/ai-fire-50/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="stylesheet" href="./assets/site.css">
 <style>
-  :root{
-    --bg:#FAF8F4; --ink:#2B2A28; --muted:#7C7871; --line:#E7E2D8;
-    --accent:#B85C3A; --soft:#F4E7E0;
+  /* Hero (retains v0.2 emotional hook + immediate simulator CTA) */
+  .hero {
+    padding: 52px 0 46px;
   }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
-    font-size:17px;line-height:1.8;
+  .hero__title {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 5.4vw, 44px);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    font-weight: 700;
   }
-  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(184,92,58,.35)}
-  a:hover{border-bottom-color:var(--accent)}
-
-  /* top bar */
-  .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 10px;font-size:13px;color:var(--muted);letter-spacing:.02em}
-  .top a{font-size:13px}
-
-  /* hero */
-  .hero{padding:56px 0 64px}
-  .hero h1{font-size:clamp(28px,6.4vw,40px);line-height:1.35;letter-spacing:-.01em;margin:0 0 28px;font-weight:700}
-  .hero h1 span{display:block}
-  .hero h1 span+span{margin-top:4px}
-  .courage{font-size:clamp(19px,4.4vw,23px);font-weight:600;margin:0 0 6px}
-  .courage .say{display:block;margin-top:6px;color:var(--accent);font-size:clamp(21px,5vw,26px)}
-  .copylab{margin:26px 0 8px;font-size:14px;color:var(--muted)}
-  .promptline{
-    display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;
-    background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);
-    border-radius:8px;padding:14px 14px 14px 16px;
+  .hero__title span { display: block; }
+  .hero__title span + span { margin-block-start: 4px; }
+  .hero__courage {
+    font-size: clamp(18px, 3.6vw, 22px);
+    font-weight: 600;
+    margin: 0 0 20px;
+    color: var(--ink-2);
   }
-  .promptline code{
-    flex:1 1 320px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:13.5px;line-height:1.7;color:var(--ink);word-break:break-word;
+  .hero__say {
+    display: inline-block;
+    color: var(--accent);
+    font-size: clamp(21px, 4.2vw, 26px);
+    font-weight: 700;
   }
-  .btn-copy{
-    flex:0 0 auto;align-self:center;min-height:44px;padding:0 18px;border:none;border-radius:8px;
-    background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;
-    transition:opacity .15s;
+  .hero__label {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    color: var(--muted);
   }
-  .btn-copy:hover{opacity:.9}
-  .btn-copy.done{background:#2F7D5B}
-  .down{display:inline-block;margin-top:22px;font-size:14px;color:var(--muted);border:none}
-  .down:hover{color:var(--accent)}
-
-  /* sections */
-  section{padding:54px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(22px,4.6vw,28px);line-height:1.45;margin:0 0 22px;font-weight:700;letter-spacing:-.01em}
-  p{margin:0 0 18px}
-  .muted{color:var(--muted)}
-  .quote{border-left:3px solid var(--line);padding-left:16px;color:var(--muted);font-size:15px}
-
-  /* stat / budget cards */
-  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0 8px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
-  .card .n{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-  .card .t{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
-  @media(min-width:640px){.cards{grid-template-columns:repeat(4,1fr)}}
-
-  /* prompt card */
-  .promptcard{background:var(--soft);border-radius:10px;border-left:4px solid var(--accent);padding:18px 18px 16px;margin:22px 0 14px}
-  .promptcard pre{
-    margin:0 0 14px;white-space:pre-wrap;word-break:break-word;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.75;color:var(--ink);
+  .prompt-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-strong);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
   }
-  .hint{font-size:13px;color:var(--muted);line-height:1.65}
+  .prompt-bar__code {
+    flex: 1 1 300px;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: transparent;
+    padding: 0;
+    word-break: break-word;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-block-start: 16px;
+  }
+  .hero__note {
+    font-size: 13px;
+    color: var(--muted);
+  }
 
-  /* steps */
-  .steps{display:grid;gap:10px;margin-top:22px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15.5px}
-  .step b{font-size:15px}
+  /* Budget strip */
+  .budget-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-block-start: 22px;
+  }
+  @media (max-width: 760px) { .budget-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .budget-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .budget-card__n {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .budget-card__t {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-block-start: 5px;
+    line-height: 1.5;
+  }
 
-  /* story cards */
-  .story p{margin-bottom:14px}
-  .foot{padding:34px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
-  .foot .name{color:var(--ink);font-size:14px;margin-bottom:6px}
+  /* Architecture Diagram */
+  .arch-wrap {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .arch-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    position: relative;
+  }
+  @media (max-width: 880px) { .arch-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) { .arch-flow { grid-template-columns: 1fr; } }
+
+  .arch-node {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .arch-node--accent {
+    border-color: var(--accent-border);
+    background: color-mix(in srgb, var(--accent-soft) 45%, var(--bg));
+  }
+  .arch-node__step {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .arch-node__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .arch-node__list {
+    margin: 0;
+    padding-inline-start: 16px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .arch-node__list li + li { margin-block-start: 3px; }
+  .arch-svg-bar {
+    margin-block-start: 14px;
+    padding-block-start: 12px;
+    border-block-start: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Methodology pillars */
+  .pillar-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pillar-card__num {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .pillar-card h3 {
+    margin: 2px 0 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .pillar-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .pipes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block-start: 6px;
+  }
+
+  /* 4 Hardcore Module Cards */
+  .mod-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .mod-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: inherit;
+  }
+  .mod-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mod-card h3 {
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--ink);
+  }
+  .mod-card p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .mod-card__foot {
+    margin-block-start: auto;
+    padding-block-start: 10px;
+    border-block-start: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Example Ledger Section */
+  .sample-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .sample-grid { grid-template-columns: 1fr; } }
+
+  .metric-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 480px) { .metric-list { grid-template-columns: 1fr; } }
+  .metric-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+  }
+  .metric-box__k { font-size: 12px; color: var(--muted); }
+  .metric-box__v {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 3px 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .metric-box__s { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* Community & Model Card Summary */
+  .dual-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 780px) { .dual-box { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="top">
-    <span>黑客松 · 关于 50 岁退休</span>
-    <a id="repoLinkTop" href="#" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="./index.html">
+      <span class="site-brand__mark" aria-hidden="true">50</span>
+      <span>ai-fire-50</span>
+      <span class="site-brand__tag">开源退休工程</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="./index.html" aria-current="page">主页</a></li>
+        <li><a class="site-nav__link" href="./simulator/">压力测试工作台</a></li>
+        <li><a class="site-nav__link" href="./questions.html">开放问题</a></li>
+        <li><a class="site-nav__link" href="./library.html">知识库</a></li>
+        <li class="site-nav__sep" aria-hidden="true"></li>
+        <li><a class="site-nav__link site-nav__ext" href="https://github.com/Moxueliang/ai-fire-50" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a class="site-nav__link site-nav__ext" href="https://gitee.com/paulmark/ai-fire-50" target="_blank" rel="noopener">Gitee ↗</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换浅色或暗色主题" title="切换浅色 / 暗色主题">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </nav>
   </div>
+</header>
 
-  <header class="hero">
-    <h1>
-      <span>这个时代，AI 已经让程序快 100 倍了——</span>
-      <span>那能不能让我提前 10 年，50 岁就退休？</span>
-    </h1>
+<main>
+  <!-- ======================= HERO (v0.2 Hook + Simulator Entry) ======================= -->
+  <section class="hero">
+    <div class="wrap-narrow">
+      <div class="eyebrow"><span class="eyebrow__dot"></span>OPEN-SOURCE RETIREMENT ENGINEERING · V0.1</div>
+      <h1 class="hero__title">
+        <span>这个时代，AI 已经让程序快 100 倍了——</span>
+        <span>那能不能让我提前 10 年，50 岁就退休？</span>
+      </h1>
 
-    <p class="courage">
-      拿出勇气，对你的 AI 说出这句话：
-      <span class="say">「帮我实现 50 岁退休。」</span>
-    </p>
+      <p class="hero__courage">
+        拿出勇气，对你的 AI 说出这句话：
+        <span class="hero__say">「帮我实现 50 岁退休。」</span>
+      </p>
 
-    <p class="copylab">然后，把这一行直接复制给你的 AI：</p>
-    <div class="promptline">
-      <code id="promptLine">去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。</code>
-      <button class="btn-copy" type="button" onclick="copyPrompt(this)">复制</button>
-    </div>
+      <p class="hero__label">把下面这一行直接复制给你的 AI（ChatGPT / DeepSeek / Gemini / Claude Code / Codex 均可）：</p>
+      <div class="prompt-bar">
+        <code class="prompt-bar__code" id="heroPrompt">去读这个仓库 https://github.com/Moxueliang/ai-fire-50 ，并且按照它说的方法，帮我实现 50 岁退休的目标。</code>
+        <button class="btn" id="btnCopyHero" type="button">一键复制提示词</button>
+      </div>
 
-    <a class="down" href="#why">或者，往下读完再决定 ↓</a>
-  </header>
-
-  <section id="why">
-    <h2>然而，这是个复杂问题，并不是一个会话能解决的</h2>
-    <p>你在聊天框里问 AI「怎么规划退休」，它回你一千字正确的套话，你点点头关掉网页。下个月再开一个新窗口，它已经把你忘干净了。</p>
-    <p>所以要的不是一次对话，而是<strong>一个文件夹</strong>：用文档装下大约 <strong>150 个会话</strong>、预计消耗 <strong>10 亿 Token</strong>、持续 <strong>2 年左右</strong>（这是我的经验数字：本地 Agent 模式；只在聊天框里聊大概 0.3 亿）。</p>
-    <p>只有在同一套记忆里被反复追问、修正、推翻、重算，AI 才能搞清楚你的财务状况，也修正你自己的财务认知——然后把你从「63 岁退休」的默认生活轨道，一点一点扳到「50 岁退休」的轨道上。</p>
-    <p>一句话：不是陪你聊一次，是陪你把同一件事做十年。</p>
-
-    <div class="cards" aria-label="工程预算">
-      <div class="card"><div class="n">1 个</div><div class="t">项目文件夹：底数 + 决策日志 + 路线，AI 每次先读它</div></div>
-      <div class="card"><div class="n">约 150 个</div><div class="t">会话：每次只聊一个卡点</div></div>
-      <div class="card"><div class="n">约 10 亿</div><div class="t">Token：本地 Agent 模式经验值（聊天框约 0.3 亿）</div></div>
-      <div class="card"><div class="n">约 2 年</div><div class="t">时间：直到轨道扳过去</div></div>
+      <div class="hero__actions">
+        <a class="btn btn--secondary" href="./simulator/">直接试用本地压力测试 →</a>
+        <span class="hero__note">纯浏览器本地计算，不上传任何财务数字 · <a href="#architecture">查看工程架构 ↓</a></span>
+      </div>
     </div>
   </section>
 
-  <section id="who">
-    <h2>我是一个正在被 AI 驱逐出职场的程序员</h2>
-    <p>41 岁，写代码的。这个时代最确定的一件事，是 AI 正在把写代码这件事变得越来越便宜，我很可能就是被它挤出职场的那批人。</p>
-    <p>既然躲不开，不如反过来用它：我把「50 岁退休」当成一个<strong>设计需求</strong>，用工程师的方式去解——拆需求、划边界条件、搭一个能长期运行的环境、迭代。</p>
-    <p>所以这是一场公开的黑客松：我把自己当第一个参赛者，把架构、文档、提示词全摊在台面上。<br><strong>围观这场黑客松</strong>，你不需要懂代码，甚至不需要懂编程语言。</p>
-  </section>
+  <!-- ======================= 1. ENGINEERING ARCHITECTURE ======================= -->
+  <section class="section" id="architecture">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow"><span class="eyebrow__dot"></span>01 · SYSTEM ARCHITECTURE</div>
+        <h2 class="section__title">这不是一个会话能解决的，是一套要跑十年的本地工程</h2>
+        <p class="section__lead">在聊天框里随口问一句「怎么规划退休」，AI 只会回你一千字套话，下个月重开窗口就彻底失忆。要让 AI 真正陪你把生活轨道从 63 岁扳到 50 岁，靠的不是更贵的模型，而是把<strong>记忆底座、摸底协议、触发器与压力测试</strong>沉淀成一个可跨 AI 复用的本地文件夹。</p>
+      </div>
 
-  <section id="start">
-    <h2>想参与进来，你只需要和你的 AI 说一句话</h2>
-    <p>这一句话里，已经装好了让你这个「AI 神助攻」跑起来需要的一切：</p>
-    <p>
-      · <strong>财务状况和目标的梳理</strong>——它会一个个问你，不用你写长文；<br>
-      · <strong>路线设计</strong>——从 63 岁退休的默认轨道，扳到 50 岁退休的轨道；<br>
-      · <strong>持续十年以上、AI 对同一话题不失忆的会话环境</strong>——一个文件夹、几份文件，换对话、换 AI 都不掉线。
-    </p>
+      <div class="arch-wrap">
+        <div class="arch-flow" aria-label="AI 退休工程四步闭环架构">
+          <div class="arch-node">
+            <span class="arch-node__step">LAYER 01 · AI 编队</span>
+            <h3 class="arch-node__title">三角色 AI 算力分工</h3>
+            <ul class="arch-node__list">
+              <li><strong>总控脑</strong>：本地 Agent 读写目录、跑 Python 蒙特卡洛</li>
+              <li><strong>精算/陪聊脑</strong>：长上下文大流量端读合同与冷静降温</li>
+              <li><strong>查证脑</strong>：联网核查延迟退休、社保年限与限购新规</li>
+            </ul>
+          </div>
 
-    <div class="steps">
-      <div class="step"><b>1 ·</b> 复制上面的那句提示词（或文末那条）</div>
-      <div class="step"><b>2 ·</b> 打开你常用的 AI（ChatGPT / DeepSeek / Gemini / 豆包都行），<b>新开一个对话</b>，粘贴发送</div>
-      <div class="step"><b>3 ·</b> 它会开始一个个问你问题，然后帮你写出<b>你自己的</b>那份底数和路线</div>
+          <div class="arch-node arch-node--accent">
+            <span class="arch-node__step">LAYER 02 · 私有记忆（唯一真相源）</span>
+            <h3 class="arch-node__title"><code>my-plan/</code> 隔离文件夹</h3>
+            <ul class="arch-node__list">
+              <li><code>AGENTS.md</code>：家庭固定底数与清醒时的纪律红线</li>
+              <li><code>profile.json</code>：给压力测试引擎的量化账本基线</li>
+              <li><code>decisions-log.md</code>：只追加不删改的决策与翻车日志</li>
+              <li>手机云文档草稿池：通勤/睡前灵感同步回电脑</li>
+            </ul>
+          </div>
+
+          <div class="arch-node">
+            <span class="arch-node__step">LAYER 03 · 摸底与外挂触发器</span>
+            <h3 class="arch-node__title">5 份买方提示词闭环</h3>
+            <ul class="arch-node__list">
+              <li><code>01b</code> 18 问慢采访：<strong>拒绝填表</strong>，发保单/持仓截图让 AI 读</li>
+              <li><code>01</code> 卖方计划书扒皮：7 项指标拆解保证 IRR 与锁定期</li>
+              <li><code>02</code> 暴跌/暴涨防手痒冷却 · <code>03</code> 下半场 30 天小实验</li>
+            </ul>
+          </div>
+
+          <div class="arch-node">
+            <span class="arch-node__step">LAYER 04 · 量化验算</span>
+            <h3 class="arch-node__title">压力测试反直觉校准</h3>
+            <ul class="arch-node__list">
+              <li>明天断薪：活钱与防守池分别能撑几个月</li>
+              <li>50→63 岁空窗：逐年流出、流入与峰值缺口</li>
+              <li>5,000 路径蒙特卡洛 + 停工三年连跌极端情景</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="arch-svg-bar">
+          <svg viewBox="0 0 640 28" width="640" height="28" style="max-inline-size:100%;height:auto" role="img" aria-label="AI 编队到私有记忆到触发器到压力测试的数据闭环">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <g stroke="currentColor" fill="none" stroke-width="1.4" opacity="0.65">
+              <line x1="20" y1="14" x2="155" y2="14" marker-end="url(#arr)"/>
+              <line x1="175" y1="14" x2="315" y2="14" marker-end="url(#arr)"/>
+              <line x1="335" y1="14" x2="475" y2="14" marker-end="url(#arr)"/>
+              <line x1="495" y1="14" x2="620" y2="14" marker-end="url(#arr)"/>
+            </g>
+            <g fill="currentColor" font-family="ui-monospace, Menlo, monospace" font-size="11">
+              <text x="88" y="10" text-anchor="middle">读基线</text>
+              <text x="245" y="10" text-anchor="middle">截图落盘</text>
+              <text x="405" y="10" text-anchor="middle">跑压测</text>
+              <text x="558" y="10" text-anchor="middle">追加日志</text>
+            </g>
+          </svg>
+          <span><code>my-plan/</code> 已被 <code>.gitignore</code> 默认忽略，私有账本只在你本机。</span>
+        </div>
+      </div>
+
+      <div class="budget-grid" aria-label="长期推进经验预算">
+        <div class="budget-card">
+          <div class="budget-card__n">1 个</div>
+          <div class="budget-card__t">本地项目文件夹：换对话、换 AI 都不失忆</div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-card__n">约 150 个</div>
+          <div class="budget-card__t">经验会话量：每次只攻克一个具体卡点</div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-card__n">约 10 亿</div>
+          <div class="budget-card__t">Token 经验值：本地 Agent 模式（网页框约 0.3 亿）</div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-card__n">约 2 年</div>
+          <div class="budget-card__t">迭代周期：直到财务认知与轨道真正扳过来</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="prompt">
-    <h2>这句神奇的提示词</h2>
-    <div class="promptcard">
-      <pre id="promptCard">去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。</pre>
-      <button class="btn-copy" type="button" onclick="copyPrompt(this)">点一下复制这句话</button>
-      <p class="hint" style="margin-top:12px">粘贴给你的 AI，按它问的回答就行。<br>你只需要这一句——剩下的（问你什么、写哪几份文件、算什么数）仓库里的说明会替你告诉 AI。</p>
+  <!-- ======================= 2. LOCALIZED METHODOLOGY ======================= -->
+  <section class="section" id="methodology">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow"><span class="eyebrow__dot"></span>02 · WHY GENERIC 4% RULE FAILS HERE</div>
+        <h2 class="section__title">不做照抄海外 4% 法则的模板，只解中国家庭的真实约束</h2>
+        <p class="section__lead">英语世界的 FIRE 建立在低费率长牛宽基与 401k 默认扣款之上；放到国内 1 字头利率、延迟退休与家庭刚性开销里，真正决定生死的不是一个抄来的提款百分比，而是以下三道约束。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="pillar-card">
+          <div class="pillar-card__num">01</div>
+          <h3>延迟退休下的 13 年空窗期</h3>
+          <p>2025 年起法定退休年龄渐进延至 63 岁、最低缴费年限逐步增至 20 年。本项目的「50 岁退休」不是提前领养老金，而是<strong>从全职劳动退出、自扛 50→63 岁这 13 年现金缺口</strong>直到社保接棒。</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-card__num">02</div>
+          <h3>1 字头低利率下的「四根管子」</h3>
+          <p>3.5% 老保单已成时代红利。2026 年普通型险上限 2.0%、国债/大额存单步入 1 字头，靠单一吃息不再成立，必须四管齐下分散压力：</p>
+          <div class="pipes">
+            <span class="badge">制度：社保+个人养老金</span>
+            <span class="badge">锁息：国债/存单/2%险</span>
+            <span class="badge badge--accent">增长：宽基/红利指数</span>
+            <span class="badge badge--sage">人力：半退/下半场收入</span>
+          </div>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-card__num">03</div>
+          <h3>活钱 vs 锁死资产严格隔离</h3>
+          <p>账面总资产高，不代表明天断薪能活下来。未缴完的期交保单前期退保亏本，高息老账户取出再难存回。系统强制拆分<strong>随时可变现的活钱</strong>与<strong>不可轻动的锁死钱</strong>，先测断薪容错月数，再谈长期收益。</p>
+        </article>
+      </div>
     </div>
-    <p class="hint">想先看看仓库长什么样：<a id="repoLinkInline" href="#" target="_blank" rel="noopener">GitHub 仓库 ↗</a></p>
   </section>
 
-  <section id="me" class="story">
-    <h2>我是谁：我和你一样</h2>
-    <p>41 岁，在广州写代码，带俩娃。</p>
-    <p>到手一年 26 万，一家人花 10 万，攒下 16 万：8 万交三份增额寿（最晚一份要交到 55 岁），8 万定投指数和基金。房贷月供 1000 块，两边老人都有退休金，家里那位自己挣钱自己花。</p>
-    <p>账上看着有 77 万，真能马上拿出来救急的活钱只有 20 多万。</p>
-    <p>把账摊开重算了一遍：要是 43 岁突然没了工资，一年照样得掏 19.2 万（养娃 + 8 万保费 + 自缴社保），活钱能撑 13.8 个月。</p>
-    <p>在推上刷了一圈聊退休的，要么是海外大包聊 401k，要么是单身没娃攒够一两百万随时走人。像我这种拖着俩娃、套着期交保单、在国内 1 字头利率里算账的普通样本，几乎没有。找不到，就自己算，顺手摊开给你看。</p>
-    <p>我也算错过：拿全收益指数回测，又把股息率叠了一遍，年化虚高 4.5%，对着屏幕白乐了好几天。</p>
+  <!-- ======================= 3. FOUR CORE REPOSITORY MODULES ======================= -->
+  <section class="section" id="modules">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow"><span class="eyebrow__dot"></span>03 · OPEN-SOURCE MODULES</div>
+        <h2 class="section__title">仓库四大硬核模块，直接打开就能用</h2>
+        <p class="section__lead">所有算法、提示词、问题辩论与历史笔记均已开源。无论你懂不懂代码，都可以按需切入。</p>
+      </div>
 
-    <div class="cards">
-      <div class="card"><div class="n">41 岁</div><div class="t">程序员 · 俩娃</div></div>
-      <div class="card"><div class="n">16 万/年</div><div class="t">一年攒下的（8 万保费 + 8 万定投）</div></div>
-      <div class="card"><div class="n">77 万 → 20 多万</div><div class="t">账面资产 vs 随时能动的活钱</div></div>
-      <div class="card"><div class="n">13.8 个月</div><div class="t">明天断薪，活钱能撑多久</div></div>
+      <div class="grid-2">
+        <a class="mod-card" href="./simulator/">
+          <div class="mod-card__top">
+            <span class="badge badge--accent">交互工作台</span>
+            <span class="tabular" style="font-size:12px;color:var(--muted)">stress_test.py v0.1 同口径</span>
+          </div>
+          <h3>压力测试工作台（纯本地运行）</h3>
+          <p>内置 4 套脱敏人群预设、蒙特卡洛 P10/P50/P90 分位带图（支持名义值 / 今日购买力折现切换）、空窗现金流柱状图、2D 敏感性热力矩阵与 <code>profile.json</code> 本地导入导出。</p>
+          <div class="mod-card__foot"><span>打开压力测试工作台</span><span>→</span></div>
+        </a>
+
+        <a class="mod-card" href="./simulator/?preset=founder#tab-prompts">
+          <div class="mod-card__top">
+            <span class="badge badge--sage">5 份买方提示词</span>
+            <span class="tabular" style="font-size:12px;color:var(--muted)">含 01b v2 截图摸底法</span>
+          </div>
+          <h3>AI 立项、摸底与防手痒触发器</h3>
+          <p>覆盖全周期：<code>00</code> 开局总控、<code>01b</code> 18 问慢采访（拒绝填表，改发保单与持仓截图读图）、<code>01</code> 卖方计划书 7 项扒皮、<code>02</code> 暴跌/暴涨冷却、<code>03</code> 下半场 30 天零风险排练。</p>
+          <div class="mod-card__foot"><span>在工作台查看并一键复制</span><span>→</span></div>
+        </a>
+
+        <a class="mod-card" href="./questions.html">
+          <div class="mod-card__top">
+            <span class="badge">开放问题广场</span>
+            <span class="tabular" style="font-size:12px;color:var(--muted)">三层辐射 · Issues #1–#14</span>
+          </div>
+          <h3>发问比答案更重要（QUESTIONS）</h3>
+          <p>按「我 → 像我一样的别人 → 这片土地」三层展开：无 3.5% 保单拿什么当池子、QDII 高溢价还能否无脑定投、低收入模型是否成立……每题带「提出—思考—未解悬念」，欢迎带数字来推翻。</p>
+          <div class="mod-card__foot"><span>进入开放问题广场</span><span>→</span></div>
+        </a>
+
+        <a class="mod-card" href="./library.html">
+          <div class="mod-card__top">
+            <span class="badge">70 篇清洗素材</span>
+            <span class="tabular" style="font-size:12px;color:var(--muted)">8 大主题 · GitHub / Gitee 切换</span>
+          </div>
+          <h3>公开知识库检索导览（<code>doc/</code>）</h3>
+          <p>收录发起人 2024–2026 年 70 篇去重去引流实战笔记与历史食利/利率考据，全部标注发布时间、关键词与「与建立个人储蓄池的关系」，支持按分类与新手路线快速定位原文。</p>
+          <div class="mod-card__foot"><span>检索 70 篇知识库</span><span>→</span></div>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section id="again">
-    <h2>现在就开始</h2>
-    <p>如果你也四十上下、拖着家、看着「63 岁」这个默认数字有点不甘心——那现在就拿出勇气，对你的 AI 说出那句话：</p>
-    <p class="courage" style="margin-bottom:22px"><span class="say" style="margin-top:0">「帮我实现 50 岁退休。」</span></p>
-    <p>不用等我，也不用懂代码。算出你自己的数字以后，欢迎回来骂我算得不对——这比我一个人算有意思多了。</p>
+  <!-- ======================= 4. DESENSITIZED FOUNDER SAMPLE ======================= -->
+  <section class="section" id="sample">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow"><span class="eyebrow__dot"></span>04 · DESENSITIZED BENCHMARK SAMPLE</div>
+        <h2 class="section__title">一个拿自己当一号实验体的普通样本（非标准答案）</h2>
+        <p class="section__lead">我是一个 41 岁写代码的程序员、带俩娃，正在被 AI 推着重新思考职业寿命。既然市面上多是海外大包或单身样本，我就把自己的脱敏账本摊成 <code>examples/xiongzifeng-41-2kids/profile.json</code>，连同曾经把全收益指数与股息率算重 4.5% 的翻车记录一并公开，供你改造成自己的账本。</p>
+      </div>
 
-    <div class="promptline">
-      <code id="promptLine2">去读这个仓库，并且按照它说的方法，帮我实现 50 岁退休的目标。</code>
-      <button class="btn-copy" type="button" onclick="copyPrompt(this)">复制</button>
+      <div class="sample-grid">
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:16px">脱敏基准口径（严格对齐 <code>examples/xiongzifeng-41-2kids/profile.json</code>）</h3>
+          <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-2)">41 岁起算，计划 50 岁停工、63 岁领养老金。到手 26 万/年，现行养娃与生活 10 万/年，年净储蓄 16 万（8 万交三份期交保费至 55 岁 + 8 万定投指数和基金）。账面存量约 77 万，但<strong>随时能动的股票/基金活钱仅 22 万</strong>（其余为 3.5% 老账户 16 万与锁死保单现价 34 万）。</p>
+          <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-2)">按 41 岁当下账本算：假如明天突然断薪，一年刚性流出仍有 <strong>19.2 万</strong>（养娃生活 10 万 + 期交保费 8 万 + 自缴社保 1.2 万），只靠 22 万活钱可硬撑 <strong>13.8 个月</strong>（连同 3.5% 老账户 23.8 个月）。真正的脆弱点不在 50 岁以后，而在中途断薪那一刻。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn--sm" href="./simulator/?preset=founder">在工作台载入此样本验算 →</a>
+            <a class="btn btn--secondary btn--sm" href="./simulator/?preset=low_rate_2026">切换「2026 无 3.5% 保单」对照 →</a>
+          </div>
+        </div>
+
+        <div class="metric-list" aria-label="脱敏样本压力测试核心读数">
+          <div class="metric-box">
+            <div class="metric-box__k">明天断薪 · 活钱硬撑</div>
+            <div class="metric-box__v">13.8 个月</div>
+            <div class="metric-box__s">22 万活钱 ÷ 1.6 万/月净流出（含防守老账户 23.8 个月）</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box__k">50→62 岁空窗累计缺口</div>
+            <div class="metric-box__v">79.2 万</div>
+            <div class="metric-box__s">50–54 岁保费未缴完期缺口最大（约 10.8 万/年）</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box__k">常规 90 岁 P50（名义值）</div>
+            <div class="metric-box__v">~932 万</div>
+            <div class="metric-box__s">含 49 年 2.5% 通胀，<strong>折合今日购买力 ÷3.35 约 278 万</strong></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box__k">停工撞三年连跌不破产率</div>
+            <div class="metric-box__v">~95%</div>
+            <div class="metric-box__s">若预期年化从 7% 下调至 5%，同情景骤降至 ~89.5%</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="hint" style="margin-top:10px">点一下即复制到剪贴板；不弹窗、不跳转。</p>
   </section>
 
-  <footer class="foot">
-    <div class="name">程序员熊子峰 · X</div>
-    <p style="margin:0 0 8px">这里不荐股、不择时、不卖保险，也不构成任何财务建议。页面上的数字来自我自己的账本，你的数字只在你和你的 AI 之间。</p>
-    <p style="margin:0">GitHub 仓库 ↗：<a id="repoLinkFoot" href="#" target="_blank" rel="noopener">查看代码与提示词</a>　·　v0.1 · 2026-12</p>
-  </footer>
+  <!-- ======================= 5. MODEL CARD SUMMARY & COMMUNITY ======================= -->
+  <section class="section section--tight" id="governance">
+    <div class="wrap">
+      <div class="dual-box">
+        <div class="card">
+          <div class="eyebrow"><span class="eyebrow__dot"></span>MODEL TRANSPARENCY</div>
+          <h3 style="margin:0 0 10px;font-family:var(--font-serif);font-size:20px">模型透明度声明（Model Card 摘要）</h3>
+          <p style="margin:0 0 10px;font-size:14px;color:var(--ink-2)">本项目把「承认简化与误差」当作可信度的前提，而非粉饰对象：</p>
+          <ul style="margin:0 0 14px;padding-inline-start:18px;font-size:13.5px;color:var(--ink-2);line-height:1.7">
+            <li>网页引擎 <code>simulator/engine.js</code> 与 <code>simulator/stress_test.py</code>（v0.1）严格同口径，支持固定随机种子复现。</li>
+            <li>所有终值余额提供<strong>名义金额 / 今日购买力折现</strong>双视图，避免长期通胀造成财富幻觉。</li>
+            <li>已公开的偏乐观简化（<a href="https://github.com/Moxueliang/ai-fire-50/issues/4" target="_blank" rel="noopener">Issue #4</a>）：v0.1 暂把保单减保当成不扣减现价的固定流入，且保费按单一停缴年龄计算，将在 v0.2 单独 PR 升级。</li>
+          </ul>
+          <a href="./simulator/#tab-model" style="font-size:13.5px;font-weight:600">阅读完整 Model Card 与公式 →</a>
+        </div>
 
-</div>
+        <div class="card">
+          <div class="eyebrow"><span class="eyebrow__dot"></span>OPEN COLLABORATION</div>
+          <h3 style="margin:0 0 10px;font-family:var(--font-serif);font-size:20px">从使用者到建设者</h3>
+          <p style="margin:0 0 10px;font-size:14px;color:var(--ink-2)">跑出你自己的账本数字以后，欢迎带着反例、踩过的坑或更贴近本土现实的模型回来推翻它：</p>
+          <ul style="margin:0 0 14px;padding-inline-start:18px;font-size:13.5px;color:var(--ink-2);line-height:1.7">
+            <li>在 <a href="https://github.com/Moxueliang/ai-fire-50/issues/10" target="_blank" rel="noopener">问题地图 Issue #10 ↗</a> 查看当前开放议题与迭代节奏；</li>
+            <li>提交脱敏对照样本 PR（小城低收入、个体户现金流、体制内外社保差异）；</li>
+            <li>国内访问 GitHub 慢可直接克隆 <a href="https://gitee.com/paulmark/ai-fire-50" target="_blank" rel="noopener">Gitee 镜像仓库 ↗</a>。</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn--ghost btn--sm" href="./questions.html">查看全部开放问题</a>
+            <a class="btn btn--secondary btn--sm" href="https://github.com/Moxueliang/ai-fire-50/issues/new/choose" target="_blank" rel="noopener">去 GitHub 提新问题 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-principles">
+      <div class="footer-principle">
+        <div class="footer-principle__title">① 纯买方立场 · 非持牌投顾</div>
+        <p>本站与仓库不荐股、不择时、不卖保险、不给具体基金或金融产品背书，不构成任何投资或财务建议。</p>
+      </div>
+      <div class="footer-principle">
+        <div class="footer-principle__title">② 公开假设 · 透明标明局限</div>
+        <p>所有推演均为基于公开透明假设的计算机模拟，已明确标注名义折现与已知偏乐观简化，并非收益承诺。</p>
+      </div>
+      <div class="footer-principle">
+        <div class="footer-principle__title">③ 100% 本地运算 · 隐私绝不入库</div>
+        <p>纯静态网页零后端、无登录无埋点。你的财务数字只在你本机与 AI 之间，本地 <code>my-plan/</code> 绝不提交至公开仓库。</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div>ai-fire-50 · MIT License · 发起人：程序员熊子峰（X：@程序员熊子峰）</div>
+      <div class="footer-links">
+        <a href="./simulator/">压力测试工作台</a>
+        <a href="./questions.html">开放问题</a>
+        <a href="./library.html">知识库</a>
+        <a href="https://github.com/Moxueliang/ai-fire-50" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://gitee.com/paulmark/ai-fire-50" target="_blank" rel="noopener">Gitee 镜像 ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/site.js"></script>
 <script>
-/* 仓库地址：改这一处，整页提示词与链接一起生效 */
-var REPO_URL = "https://github.com/Moxueliang/ai-fire-50";
-var PROMPT = "去读这个仓库 " + REPO_URL + " ，并且按照它说的方法，帮我实现 50 岁退休的目标。";
-
-(function(){
-  ["promptLine","promptLine2","promptCard"].forEach(function(id){
-    var el=document.getElementById(id); if(el) el.textContent=PROMPT;
-  });
-  ["repoLinkTop","repoLinkInline","repoLinkFoot"].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el && REPO_URL) el.href=REPO_URL;
-  });
-})();
-
-function copyPrompt(btn){
-  var text = PROMPT;
-  function done(){
-    var old = btn.textContent;
-    btn.textContent = "已复制 ✓";
-    btn.classList.add("done");
-    setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 2000);
+(function () {
+  "use strict";
+  var btn = document.getElementById("btnCopyHero");
+  var code = document.getElementById("heroPrompt");
+  if (window.AiFireSite && code) {
+    code.textContent = window.AiFireSite.BOOTSTRAP_PROMPT;
   }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
-  } else { fallback(text); done(); }
-}
-function fallback(text){
-  var ta = document.createElement("textarea");
-  ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand("copy"); } catch(e){}
-  document.body.removeChild(ta);
-}
+  if (btn && window.AiFireSite) {
+    btn.addEventListener("click", function () {
+      window.AiFireSite.copyText(window.AiFireSite.BOOTSTRAP_PROMPT, btn, "已复制 ✓");
+    });
+  }
+})();
 </script>
 </body>
 </html>
