@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ai-fire-50">
+  <rect width="64" height="64" rx="14" fill="#B85C3A"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#FAF8F4" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="32" y="42" text-anchor="middle" fill="#FAF8F4" font-family="ui-serif, Georgia, 'Songti SC', serif" font-size="28" font-weight="700" letter-spacing="-1">50</text>
+</svg>

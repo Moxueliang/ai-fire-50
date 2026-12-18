@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+<title>知识库导览（70 篇清洗素材）· ai-fire-50</title>
+<meta name="description" content="ai-fire-50 公开知识库导览：70 篇去引流清洗的 2024–2026 实战素材，按 8 大主题分类检索，支持 GitHub / Gitee 原文源一键切换与新手阅读路线。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="知识库导览（70 篇清洗素材）· ai-fire-50">
+<meta property="og:description" content="按 8 大主题分类检索 70 篇关于复利、指数定投、退休空窗、投资心理与 AI 时代的公开素材。">
+<meta property="og:url" content="https://moxueliang.github.io/ai-fire-50/library.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="stylesheet" href="./assets/site.css">
+<style>
+  .lib-hero {
+    padding: 40px 0 28px;
+  }
+  .lib-hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 4.4vw, 36px);
+    line-height: 1.3;
+    margin: 0 0 12px;
+  }
+  .lib-hero p {
+    margin: 0;
+    color: var(--ink-2);
+    max-inline-size: 70ch;
+  }
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-block-start: 22px;
+  }
+  @media (max-width: 820px) { .tracks { grid-template-columns: 1fr; } }
+  .track {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .track__title {
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .track__desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .track__btn {
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+
+  .controls {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-block: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .controls__top {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1 1 260px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+  }
+  .search-box input {
+    inline-size: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14.5px;
+    padding: 9px 0;
+  }
+  .search-box input:focus { outline: none; }
+  .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .source-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--accent);
+    color: #FAF8F4;
+  }
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .cat-pill {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cat-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cat-pill[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .cat-pill__n {
+    font-size: 11.5px;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-block-end: 14px;
+  }
+
+  .doc-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 780px) { .doc-list { grid-template-columns: 1fr; } }
+
+  .doc-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .doc-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .doc-card__title {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .doc-card__title a {
+    color: var(--ink);
+  }
+  .doc-card__title a:hover {
+    color: var(--accent);
+  }
+  .doc-card__summary {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .doc-card__rel {
+    margin: 0;
+    padding-inline-start: 18px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .doc-card__rel li + li { margin-block-start: 3px; }
+  .doc-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tag {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--bg-subtle);
+    border-radius: 4px;
+    padding: 1px 7px;
+  }
+  .doc-card__foot {
+    margin-block-start: auto;
+    padding-block-start: 10px;
+    border-block-start: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .doc-card__issues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .doc-card__issues a {
+    font-size: 12px;
+    color: var(--sage);
+    background: var(--sage-soft);
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+  }
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--muted);
+    background: var(--bg-elevated);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="./index.html">
+      <span class="site-brand__mark" aria-hidden="true">50</span>
+      <span>ai-fire-50</span>
+      <span class="site-brand__tag">开源退休工程</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="./index.html">主页</a></li>
+        <li><a class="site-nav__link" href="./simulator/">压力测试工作台</a></li>
+        <li><a class="site-nav__link" href="./questions.html">开放问题</a></li>
+        <li><a class="site-nav__link" href="./library.html" aria-current="page">知识库</a></li>
+        <li class="site-nav__sep" aria-hidden="true"></li>
+        <li><a class="site-nav__link site-nav__ext" href="https://github.com/Moxueliang/ai-fire-50" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a class="site-nav__link site-nav__ext" href="https://gitee.com/paulmark/ai-fire-50" target="_blank" rel="noopener">Gitee ↗</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换浅色或暗色主题" title="切换浅色 / 暗色主题">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="lib-hero">
+    <div class="eyebrow"><span class="eyebrow__dot"></span>PUBLIC KNOWLEDGE BASE · DOC/</div>
+    <h1>知识库导览（70 篇清洗素材）</h1>
+    <p>本页由 <code>scripts/build_library_data.py</code> 直接抽取仓库 <code>doc/</code> 下的全部 70 篇真实 Markdown（2024–2026 年公开实践笔记 + 问题考据，已去重去引流并附「与建立个人储蓄池的关系」）。本页仅做检索与路线导航，点击标题直达 GitHub / Gitee 原文阅读。</p>
+
+    <div class="callout callout--warn" style="margin-block-start:16px">
+      <strong>阅读与 AI 使用边界：</strong>这些素材记录的是特定年份与利率环境下的真实推演，<strong>不是标准答案，也不是投资建议</strong>。在让 AI 结合 <code>doc/</code> 做建议前，请先提供你自己的账本基线并核查当前最新利率与社保政策。
+    </div>
+
+    <div class="tracks" aria-label="推荐阅读路线">
+      <div class="track">
+        <span class="badge badge--accent">新手路线 ①</span>
+        <div class="track__title">从总提问到复利直觉</div>
+        <div class="track__desc">先读 <code>00-问题记录</code> 看清 1 字头利率下的边界，再按 <code>01-复利与认知</code> 建立复利数学与储蓄率框架。</div>
+        <button class="btn btn--ghost btn--sm track__btn" type="button" data-track="00-问题记录,01-复利与认知">筛选此路线</button>
+      </div>
+      <div class="track">
+        <span class="badge badge--sage">实操路线 ②</span>
+        <div class="track__title">储蓄池工具与退休空窗</div>
+        <div class="track__desc">聚焦 <code>02-指数基金与定投</code> 与 <code>03-退休规划与保险</code>：拆解宽基/纯债成本、QDII 溢价与 50→63 岁社保空窗。</div>
+        <button class="btn btn--ghost btn--sm track__btn" type="button" data-track="02-指数基金与定投,03-退休规划与保险">筛选此路线</button>
+      </div>
+      <div class="track">
+        <span class="badge">心态与下半场 ③</span>
+        <div class="track__title">抗波动纪律与提前排练</div>
+        <div class="track__desc">结合 <code>05-投资心理与市场</code> 与 <code>04-职场与人生下半场</code>：把情绪成本、防手痒与 5 点半小实验写进系统。</div>
+        <button class="btn btn--ghost btn--sm track__btn" type="button" data-track="05-投资心理与市场,04-职场与人生下半场">筛选此路线</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="知识库筛选与检索">
+    <div class="controls">
+      <div class="controls__top">
+        <div class="search-box">
+          <span aria-hidden="true" style="color:var(--muted)">⌕</span>
+          <label for="libSearch" class="sr-only">搜索标题、关键词或要点</label>
+          <input id="libSearch" type="search" placeholder="搜索标题、关键词、储蓄池要点（例如：溢价、纯债、社保、72法则、通胀…）">
+        </div>
+        <div class="source-switch">
+          <span>原文链接源：</span>
+          <div class="seg" role="group" aria-label="切换原文仓库源">
+            <button type="button" id="srcGithub" aria-pressed="true">GitHub</button>
+            <button type="button" id="srcGitee" aria-pressed="false">Gitee 国内镜像</button>
+          </div>
+        </div>
+      </div>
+      <div class="cat-bar" id="catBar" role="group" aria-label="按主题分类筛选"></div>
+    </div>
+
+    <div class="status-bar">
+      <span id="resultCount" class="tabular">正在加载知识库索引…</span>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn--ghost btn--sm" id="resetFilter" type="button" style="display:none">清除筛选</button>
+        <a id="docReadmeLink" href="https://github.com/Moxueliang/ai-fire-50/blob/master/doc/README.md" target="_blank" rel="noopener">查看完整 doc/README.md ↗</a>
+      </div>
+    </div>
+
+    <div class="doc-list" id="docList"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-principles">
+      <div class="footer-principle">
+        <div class="footer-principle__title">① 纯买方立场 · 非持牌投顾</div>
+        <p>本站与仓库不荐股、不择时、不卖保险、不给具体基金或金融产品背书，不构成任何投资或财务建议。</p>
+      </div>
+      <div class="footer-principle">
+        <div class="footer-principle__title">② 公开假设 · 透明标明局限</div>
+        <p>知识库文章带有原始年份与利率上下文，压力测试模型亦完整披露已知简化边界，请结合当下政策自行验算。</p>
+      </div>
+      <div class="footer-principle">
+        <div class="footer-principle__title">③ 100% 本地运算 · 隐私绝不入库</div>
+        <p>纯静态网页零后端、无埋点、不收集个人财务数据。本地克隆建立 <code>my-plan/</code> 账本时请确认已被 <code>.gitignore</code> 忽略。</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div>ai-fire-50 · MIT License · 发起人：熊子峰（脱敏开源实验）</div>
+      <div class="footer-links">
+        <a href="./index.html">主页</a>
+        <a href="./simulator/">压力测试工作台</a>
+        <a href="./questions.html">开放问题</a>
+        <a href="https://github.com/Moxueliang/ai-fire-50" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://gitee.com/paulmark/ai-fire-50" target="_blank" rel="noopener">Gitee 镜像 ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/site.js"></script>
+<script src="./assets/library-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var data = window.AIFIRE_LIBRARY || { count: 0, categories: [], docs: [] };
+  var state = {
+    categories: [], // empty = all
+    query: "",
+    source: "github"
+  };
+
+  try {
+    var savedSrc = localStorage.getItem("aifire-doc-source");
+    if (savedSrc === "gitee" || savedSrc === "github") state.source = savedSrc;
+  } catch (_) {}
+
+  var catBar = document.getElementById("catBar");
+  var docList = document.getElementById("docList");
+  var resultCount = document.getElementById("resultCount");
+  var searchInput = document.getElementById("libSearch");
+  var resetBtn = document.getElementById("resetFilter");
+  var srcGithub = document.getElementById("srcGithub");
+  var srcGitee = document.getElementById("srcGitee");
+  var docReadmeLink = document.getElementById("docReadmeLink");
+
+  function encodeRepoPath(relPath) {
+    return relPath.split("/").map(encodeURIComponent).join("/");
+  }
+
+  function buildDocUrl(relPath) {
+    var base = state.source === "gitee"
+      ? "https://gitee.com/paulmark/ai-fire-50/blob/master/"
+      : "https://github.com/Moxueliang/ai-fire-50/blob/master/";
+    return base + encodeRepoPath(relPath);
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function syncSourceButtons() {
+    srcGithub.setAttribute("aria-pressed", String(state.source === "github"));
+    srcGitee.setAttribute("aria-pressed", String(state.source === "gitee"));
+    docReadmeLink.href = buildDocUrl("doc/README.md");
+  }
+
+  function renderCategories() {
+    var allActive = state.categories.length === 0;
+    var html = '<button type="button" class="cat-pill" data-cat="__all__" aria-pressed="' + allActive + '">全部 <span class="cat-pill__n">' + data.count + '</span></button>';
+    data.categories.forEach(function (c) {
+      var active = state.categories.indexOf(c.id) !== -1;
+      html += '<button type="button" class="cat-pill" data-cat="' + esc(c.id) + '" aria-pressed="' + active + '" title="' + esc(c.desc) + '">' +
+        esc(c.id) + ' <span class="cat-pill__n">' + c.count + '</span></button>';
+    });
+    catBar.innerHTML = html;
+  }
+
+  function renderDocs() {
+    var q = state.query.trim().toLowerCase();
+    var filtered = data.docs.filter(function (d) {
+      if (state.categories.length > 0 && state.categories.indexOf(d.category) === -1) {
+        return false;
+      }
+      if (!q) return true;
+      var hay = [
+        d.title,
+        d.category,
+        d.summary,
+        d.published,
+        (d.keywords || []).join(" "),
+        (d.relation || []).join(" ")
+      ].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var hasFilter = state.categories.length > 0 || q.length > 0;
+    resetBtn.style.display = hasFilter ? "inline-flex" : "none";
+    resultCount.textContent = "显示 " + filtered.length + " / " + data.count + " 篇素材（当前链接源：" + (state.source === "gitee" ? "Gitee 镜像" : "GitHub") + "）";
+
+    if (!filtered.length) {
+      docList.innerHTML = '<div class="empty-state">没有找到匹配的素材，试试更短的关键词或点击「清除筛选」。</div>';
+      return;
+    }
+
+    var html = filtered.map(function (d) {
+      var url = buildDocUrl(d.path);
+      var relHtml = (d.relation && d.relation.length)
+        ? '<ul class="doc-card__rel">' + d.relation.slice(0, 3).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>"
+        : "";
+      var tagsHtml = (d.keywords && d.keywords.length)
+        ? '<div class="doc-card__tags">' + d.keywords.map(function (k) { return '<span class="tag">' + esc(k) + "</span>"; }).join("") + "</div>"
+        : "";
+      var issuesHtml = (d.issues && d.issues.length)
+        ? '<div class="doc-card__issues">' + d.issues.map(function (iss) {
+            var shortLabel = iss.label.split("｜")[0] || ("#" + iss.number);
+            return '<a href="' + esc(iss.url) + '" target="_blank" rel="noopener" title="' + esc(iss.label) + '">' + esc(shortLabel) + "</a>";
+          }).join("") + "</div>"
+        : "<span></span>";
+
+      return (
+        '<article class="doc-card">' +
+          '<div class="doc-card__meta">' +
+            '<span class="badge">' + esc(d.category) + "</span>" +
+            '<span class="tabular">' + esc(d.published || "未注明日期") + "</span>" +
+          "</div>" +
+          '<h2 class="doc-card__title"><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(d.title) + "</a></h2>" +
+          '<p class="doc-card__summary">' + esc(d.summary) + "</p>" +
+          relHtml +
+          tagsHtml +
+          '<div class="doc-card__foot">' +
+            issuesHtml +
+            '<a href="' + esc(url) + '" target="_blank" rel="noopener">阅读原文 ↗</a>' +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    docList.innerHTML = html;
+  }
+
+  catBar.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-cat]");
+    if (!btn) return;
+    var cat = btn.dataset.cat;
+    if (cat === "__all__") {
+      state.categories = [];
+    } else if (state.categories.length === 1 && state.categories[0] === cat) {
+      state.categories = [];
+    } else {
+      state.categories = [cat];
+    }
+    renderCategories();
+    renderDocs();
+  });
+
+  document.querySelectorAll("[data-track]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.categories = btn.dataset.track.split(",");
+      state.query = "";
+      searchInput.value = "";
+      renderCategories();
+      renderDocs();
+      catBar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+
+  searchInput.addEventListener("input", function () {
+    state.query = searchInput.value;
+    renderDocs();
+  });
+
+  resetBtn.addEventListener("click", function () {
+    state.categories = [];
+    state.query = "";
+    searchInput.value = "";
+    renderCategories();
+    renderDocs();
+  });
+
+  function setSource(src) {
+    state.source = src;
+    try { localStorage.setItem("aifire-doc-source", src); } catch (_) {}
+    syncSourceButtons();
+    renderDocs();
+  }
+
+  srcGithub.addEventListener("click", function () { setSource("github"); });
+  srcGitee.addEventListener("click", function () { setSource("gitee"); });
+
+  syncSourceButtons();
+  renderCategories();
+  renderDocs();
+})();
+</script>
+</body>
+</html>

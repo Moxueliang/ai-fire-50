@@ -29,7 +29,12 @@ cd ai-fire-50
 
 然后用 Agent 打开目录说一句「**我们开始立项**」。
 
-网页版（一句话提示词 + 一键复制）：`index.html`（GitHub Pages 上线地址：`https://moxueliang.github.io/ai-fire-50/`）。
+网页版（GitHub Pages 静态直出，零后端零上传）：
+
+- 主页（工程架构 + 一键复制提示词）：<https://moxueliang.github.io/ai-fire-50/>
+- 压力测试工作台（分位带图 / 折现实际值 / 敏感性矩阵 / `profile.json` 导入导出）：<https://moxueliang.github.io/ai-fire-50/simulator/>
+- 开放问题广场（三层辐射问题与 Issues）：<https://moxueliang.github.io/ai-fire-50/questions.html>
+- 知识库导览（70 篇清洗素材分类检索）：<https://moxueliang.github.io/ai-fire-50/library.html>
 
 > 国内访问 GitHub 慢的话，Gitee 有同一份镜像：<https://gitee.com/paulmark/ai-fire-50> 。
 
