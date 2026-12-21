@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
-<title>压力测试工作台 · ai-fire-50 退休工程模拟器</title>
-<meta name="description" content="纯浏览器本地运行的退休压力测试工作台：严格对齐 simulator/stress_test.py v0.1 口径，提供断薪冲击、50→63 岁空窗现金流、5000 路径蒙特卡洛分位带图、实际购买力折现、2D 敏感性热力矩阵与 profile.json 导入导出。">
+<title>目标达成推演工作台 · ai-fire-50 退休工程模拟器</title>
+<meta name="description" content="纯浏览器本地运行的退休目标达成推演工作台：严格对齐 simulator/stress_test.py v0.1 口径，提供断薪冲击、50→63 岁空窗现金流、5000 路径蒙特卡洛分位带图、实际购买力折现、2D 敏感性热力矩阵与 profile.json 导入导出。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="压力测试工作台 · ai-fire-50">
-<meta property="og:description" content="戳破每年 8% 直线复利幻觉：纯本地蒙特卡洛压力测试、三年连跌冲击、空窗现金流图与 5 份纯买方提示词。">
+<meta property="og:title" content="目标达成推演工作台 · ai-fire-50">
+<meta property="og:description" content="戳破每年 8% 直线复利幻觉：纯本地蒙特卡洛目标达成推演、三年连跌冲击、空窗现金流图与 5 份纯买方提示词。">
 <meta property="og:url" content="https://moxueliang.github.io/ai-fire-50/simulator/">
 <meta property="og:image" content="https://moxueliang.github.io/ai-fire-50/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -368,7 +368,7 @@
     <nav class="site-nav" aria-label="主导航">
       <ul class="site-nav__list">
         <li><a class="site-nav__link" href="../index.html">主页</a></li>
-        <li><a class="site-nav__link" href="./" aria-current="page">压力测试工作台</a></li>
+        <li><a class="site-nav__link" href="./" aria-current="page">目标达成推演</a></li>
         <li><a class="site-nav__link" href="../questions.html">开放问题</a></li>
         <li><a class="site-nav__link" href="../library.html">知识库</a></li>
         <li class="site-nav__sep" aria-hidden="true"></li>
@@ -386,12 +386,12 @@
 <main class="wrap">
   <section class="sim-head">
     <div class="eyebrow"><span class="eyebrow__dot"></span>LOCAL ACTUARIAL WORKBENCH · ALIGNED WITH STRESS_TEST.PY V0.1</div>
-    <h1>50 岁退休压力测试工作台</h1>
+    <h1>50 岁退休目标达成推演工作台</h1>
     <p>断薪冲击、停工到养老金空窗缺口、5,000 路径蒙特卡洛（叠加停工三年连跌 <code>-30% / -15% / -10%</code>）与 2D 敏感性热力矩阵。全部计算在你浏览器本地运行，不向任何服务器上传数据；计算口径严格逐行对齐仓库 <code>simulator/stress_test.py</code> v0.1。</p>
   </section>
 
   <div class="tabs" role="tablist" aria-label="工作台视图">
-    <button class="tab" type="button" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="true" data-tab="sim">① 压力测试与可视化</button>
+    <button class="tab" type="button" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="true" data-tab="sim">① 目标达成推演与可视化</button>
     <button class="tab" type="button" role="tab" id="tab-prompts" aria-controls="panel-prompts" aria-selected="false" data-tab="prompts">② 5 份买方提示词（含 01b 摸底）</button>
     <button class="tab" type="button" role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" data-tab="model">③ Model Card 与已知局限</button>
   </div>
@@ -446,7 +446,7 @@
 
       <div class="toolbar">
         <div class="toolbar__left">
-          <button class="btn" id="btnRun" type="button">运行压力测试</button>
+          <button class="btn" id="btnRun" type="button">运行目标达成推演</button>
           <label class="seed-box" title="固定随机种子确保可复现，默认 42 对齐 CLI">
             <span>Seed</span>
             <input id="f_seed" type="number" value="42" step="1">
@@ -589,7 +589,7 @@
 - 每年实际能攒下多少钱、现在分别往哪放；
 - 存量资产里，哪些是「长期锁死动不了或动了极肉疼的」（如未交完的期交保单、高息老账户、自住房），哪些是「明天失业就能随时变现救命的活钱」。
 
-【第 3 步：跑第一次「反直觉压力测试」】
+【第 3 步：跑第一次「反直觉目标达成推演」】
 别按网上「每年平均赚 8% 直线复利」的假象糊弄我。请基于我的底数直接挑刺，帮我算清两个最痛的卡点：
 1）假如明年突然断了工资收入，在不割肉长期锁死资产的前提下，我手头的活钱够硬撑几个月（记得算上刚性保费、养娃和自缴灵活就业社保）？
 2）从计划停工年龄到领国家养老金中间那十几年空窗期，真正的现金流缺口有多大？如果刚停工前三年正好撞上股市连续大跌 30%，我这套结构会不会崩？
@@ -768,11 +768,12 @@ python3 simulator/stress_test.py my-plan/profile.json --sims 5000 --crash</pre>
       </div>
     </div>
     <div class="footer-meta">
-      <div>ai-fire-50 · MIT License · 发起人：熊子峰（脱敏开源实验）</div>
+      <div>ai-fire-50 · MIT License · 发起人：<a href="https://www.familymo.cn" target="_blank" rel="noopener">熊子峰</a>（脱敏开源实验）</div>
       <div class="footer-links">
         <a href="../index.html">主页</a>
         <a href="../questions.html">开放问题</a>
         <a href="../library.html">知识库</a>
+        <a href="https://www.familymo.cn" target="_blank" rel="noopener">个人主页 ↗</a>
         <a href="https://github.com/Moxueliang/ai-fire-50" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
         <a href="https://gitee.com/paulmark/ai-fire-50" target="_blank" rel="noopener">Gitee 镜像 ↗</a>
       </div>

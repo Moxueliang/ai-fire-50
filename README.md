@@ -24,7 +24,7 @@
 
 > **去读这个仓库 https://github.com/Moxueliang/ai-fire-50，并且按照它说的方法，帮我实现 50 岁退休的目标。**
 
-它会先读这里的 [`AGENTS.md`](AGENTS.md)，然后分 4 步采访你、把你的真实底牌写成 `my-plan/` 下的三份记忆文件，再跑第一次压力测试。
+它会先读这里的 [`AGENTS.md`](AGENTS.md)，然后分 4 步采访你、把你的真实底牌写成 `my-plan/` 下的三份记忆文件，再跑第一次目标达成推演。
 
 如果你有个能读写本地文件夹的 AI Agent（Claude Code / Codex / Cursor / Antigravity 等），也可以直接克隆：
 
@@ -38,7 +38,7 @@ cd ai-fire-50
 网页版（GitHub Pages 静态直出，零后端零上传）：
 
 - 主页（工程架构 + 一键复制提示词）：<https://moxueliang.github.io/ai-fire-50/>
-- 压力测试工作台（分位带图 / 折现实际值 / 敏感性矩阵 / `profile.json` 导入导出）：<https://moxueliang.github.io/ai-fire-50/simulator/>
+- 目标达成推演工作台（分位带图 / 折现实际值 / 敏感性矩阵 / `profile.json` 导入导出）：<https://moxueliang.github.io/ai-fire-50/simulator/>
 - 开放问题广场（三层辐射问题与 Issues）：<https://moxueliang.github.io/ai-fire-50/questions.html>
 - 知识库导览（70 篇清洗素材分类检索）：<https://moxueliang.github.io/ai-fire-50/library.html>
 
@@ -164,7 +164,7 @@ my-plan/
 - 哪些地方对非程序员还是太麻烦？
 - 模拟器漏了哪种真实风险（医疗大额支出、失业金、房贷重定价、孩子留学换汇）？
 
-提 Issue 或者来 X（`@程序员熊子峰`）评论区把 bug 甩过来。
+提 Issue 或者来 X（`@程序员熊子峰`）评论区把 bug 甩过来，也可以到[个人主页 www.familymo.cn](https://www.familymo.cn) 了解更多背景与原创思考。
 
 ## 八、问题清单
 
