@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
-<title>开放问题广场（12 道公开问题 · QUESTIONS）· ai-fire-50</title>
-<meta name="description" content="ai-fire-50 开放问题广场：按「我 → 像我一样的别人 → 这片土地与时代」三层辐射展开，收录 12 道公开问题（Q1–Q13，GitHub Issues #1–#19），按提出—思考—未解悬念持续共创。">
+<title>开放问题广场（14 道公开问题 · QUESTIONS）· ai-fire-50</title>
+<meta name="description" content="ai-fire-50 开放问题广场：按「我 → 像我一样的别人 → 这片土地与时代」三层辐射展开，收录 14 道公开问题（Q1–Q15，GitHub Issues #1–#22），按提出—思考—未解悬念持续共创。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="开放问题广场（12 道公开问题）· ai-fire-50">
-<meta property="og:description" content="延迟退休 13 年空窗、1 字头低利率养老池、4% 法则本土证伪、QDII 溢价与定投时机、古代食利考据与 AI/UBI 时代之问：带着你的数字来推翻。">
+<meta property="og:title" content="开放问题广场（14 道公开问题）· ai-fire-50">
+<meta property="og:description" content="延迟退休 13 年空窗、1 字头低利率养老池、4% 法则本土证伪、QDII 溢价与境外开户、一次性买入 vs 定投、古代食利考据与 AI/UBI 时代之问：带着你的数字来推翻。">
 <meta property="og:url" content="https://moxueliang.github.io/ai-fire-50/questions.html">
 <meta property="og:image" content="https://moxueliang.github.io/ai-fire-50/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -260,7 +260,7 @@
   <section class="q-hero">
     <div class="eyebrow"><span class="eyebrow__dot"></span>OPEN QUESTIONS · QUESTIONS.MD &amp; GITHUB ISSUES</div>
     <h1>开放问题广场：发问比答案更重要</h1>
-    <p>本页整理自仓库 <code>QUESTIONS.md</code> 与现行 12 道公开 Issues（#1–#8、#12、#14、#18、#19，总地图 #10），按<strong>「第一层 · 我 → 第二层 · 像我一样的别人 → 第三层 · 这片土地与时代」</strong>三层向外辐射。每条结论都不是定论，欢迎带着你自己的数字、踩过的坑和反例来推翻。</p>
+    <p>本页整理自仓库 <code>QUESTIONS.md</code> 与现行 14 道公开 Issues（Q1–Q15，#1–#8、#12、#14、#18、#19、#21、#22，总地图 #10），按<strong>「第一层 · 我 → 第二层 · 像我一样的别人 → 第三层 · 这片土地与时代」</strong>三层向外辐射。每条结论都不是定论，欢迎带着你自己的数字、踩过的坑和反例来推翻。</p>
 
     <div class="map-banner">
       <div class="map-banner__text">
@@ -279,7 +279,7 @@
         <div class="search-box">
           <span aria-hidden="true" style="color:var(--muted)">⌕</span>
           <label for="qSearch" class="sr-only">搜索问题标题、思考或标签</label>
-          <input id="qSearch" type="search" placeholder="搜索问题（例如：3.5%、空窗、4% 法则、QDII 溢价、古代食利、UBI…）">
+          <input id="qSearch" type="search" placeholder="搜索问题（例如：3.5%、空窗、4% 法则、QDII 溢价、一次性买入、境外开户、古代食利、UBI…）">
         </div>
         <div class="pill-bar" id="tierBar" role="group" aria-label="按三层辐射筛选"></div>
       </div>
@@ -336,11 +336,12 @@
     { id: "layer3", title: "第三层 · 这片土地与时代", sub: "本土土壤、跨时代食利史与超级 AI / UBI 未来下，FIRE 还成立吗？" }
   ];
 
-  // Grounded verbatim in QUESTIONS.md (Q1-Q8, Q12-Q13) + live GitHub Issues (#12 Q9, #14 Q11, #18 Q12, #19 Q13)
+  // Grounded verbatim in QUESTIONS.md (Q1-Q9, Q11-Q15) + live GitHub/Gitee Issues (#1-#8, #12, #14, #18, #19, #21, #22)
   var QUESTIONS = [
     {
       code: "Q1",
       issue: 1,
+      gitee: "IL3N2S",
       tier: "layer1",
       tags: ["支出题", "口径基线"],
       title: "为什么大家都在问「攒多少钱才财务自由」，没人先问「我一年到底需要花多少」？",
@@ -351,6 +352,7 @@
     {
       code: "Q2",
       issue: 2,
+      gitee: "IL3N30",
       tier: "layer1",
       tags: ["AI 工程", "长期记忆"],
       title: "Excel 表也能算账，为什么要把 AI 拉进来？",
@@ -361,6 +363,7 @@
     {
       code: "Q3",
       issue: 3,
+      gitee: "IL3N31",
       tier: "layer1",
       tags: ["延迟退休", "空窗缺口"],
       title: "延迟退休到 63 岁，「50 岁退休」到底在退休什么？",
@@ -371,6 +374,7 @@
     {
       code: "Q4",
       issue: 4,
+      gitee: "IL3N32",
       tier: "layer2",
       tags: ["1字头利率", "养老池", "模型待修"],
       title: "没有 3.5% 的保险，养老金池子拿什么当？",
@@ -381,6 +385,7 @@
     {
       code: "Q5",
       issue: 5,
+      gitee: "IL3N34",
       tier: "layer2",
       tags: ["4%法则", "提款率"],
       title: "4% 法则在中国还成立吗？我们自己的安全提款率是多少？",
@@ -391,6 +396,7 @@
     {
       code: "Q6",
       issue: 6,
+      gitee: "IL3N35",
       tier: "layer2",
       tags: ["低收入模型", "储蓄率"],
       title: "没有 16 万可攒的人，这套东西跟他有关系吗？",
@@ -401,16 +407,18 @@
     {
       code: "Q9",
       issue: 12,
+      gitee: "IL3N3A",
       tier: "layer2",
       tags: ["QDII溢价", "定投规则"],
       title: "QDII 纳指 ETF 溢价长期不回归时，「无脑定投」还成立吗？",
       proposal: "定投海外宽基时经常遭遇场内 QDII 高溢价（如曾现 20%+ 溢价），等 8% 以下一直等不到；如果因高溢价停手，这条定投腿就会中断。",
-      thinking: "若买入与卖出维持相同高溢价看似抵消，但真正风险在于未来限购放开或退出时溢价收敛；需权衡场外限额、溢价阈值与替代通道。",
-      open: "怎么算解决：收集可验证的 QDII 溢价维持时长与回归历史数据，沉淀出可执行的「溢价阈值 + 定投/替代通道」规则。"
+      thinking: "跨境 QDII 溢价源于外汇额度约束与套利链条断裂（对比境内沪深 300 宽基约 ±0.5% 抹平、换基金公司也难消除结构性溢价）。2026-12-31 策略更新（覆盖 12-17「场外限购 + 暂存纯债」旧方案）：把场内溢价视为 10 年+ 长钱里的短期定投噪音，放弃每日抢 1–100 元场外限额；以月投 2,000 元（年投 2.4 万）为例，即便全年顶着 15% 溢价买入且未来归零，年度溢价损耗上限约 3,100 元。",
+      open: "成立前提与风险边界：仅适用于 10 年+ 久期、熊市不卖、现金流独立（应急金与近几年刚性支出不入权益仓）的长期养老钱；必须正视深跌叠加额度放开时的「净值下跌 + 溢价收敛双杀」风险。待验证：补齐长期溢价回归数据与大额建仓的量化阈值。"
     },
     {
       code: "Q11",
       issue: 14,
+      gitee: "IL3N3B",
       tier: "layer2",
       tags: ["定投规则", "行为心理"],
       title: "怕买在高位，等纳指降温再定投？——为什么「当下开始」是正确却困难的决定",
@@ -419,8 +427,31 @@
       open: "怎么算解决：总结让人「当下就能开始」的具体机制（起步金额、自动扣款频率、心理账户），并用真实坚持记录对照「等降温」的结果。"
     },
     {
+      code: "Q14",
+      issue: 21,
+      gitee: "IL4C75",
+      tier: "layer2",
+      tags: ["定投规则", "信贷杠杆", "行为心理"],
+      title: "一次性购买纳指和定投买入谁更好？——借信贷提前买 vs 按月定投的取胜条件",
+      proposal: "与其每月定投 2,000 元买纳指，不如借一笔每月还 2,000 元的信贷第一天一次性买入？两种方式谁更容易长期取胜，买在高点会多惨，在国内普通家庭有哪些隐形红线？",
+      thinking: "严格对比口径为 5 年等额本息月供 2,000 元（按 4% 折算约 10.86 万本金，区别于误读成 60 万先息后本的断头风险）。历史回测中，已有闲钱一次性买约 70%–80% 窗口胜出；借未来工资跨期买在 9,115 个 5 年窗口胜率约 79%，但 21% 左尾极痛（2000.08 高点比定投少拿约 9.45 万）。境内落地须同时满足 5 项硬条件：税费汇率后真实利差与估值、个人消费贷/经营贷禁入股市的合规与抽贷红线、QDII 限购/溢价与汇率摩擦、失去定投「失业随时暂停期权」的现金流双杀风险、以及回撤 -35% 的睡眠测试。",
+      open: "分层结论：已有闲钱在无高溢价时不必人为拖 3–5 年；未来工资按月定投即「到账即一次性买入」，零负债零抽贷；不建议普通家庭把消费贷放进退休底仓。怎么算解决：补齐含估值分位、真实 IRR、QDII 摩擦与「断薪+连跌双杀」的对比回测脚本。"
+    },
+    {
+      code: "Q15",
+      issue: 22,
+      gitee: "IL4MOT",
+      tier: "layer2",
+      tags: ["QDII溢价", "跨境通道", "定投规则"],
+      title: "场内溢价太高怎么办？——要不要为绕开溢价走境外开户",
+      proposal: "既然境内 QDII 纳指 ETF 场内高溢价长期存在，要不要专门走境外银行/券商开户来绕开溢价买海外宽基？",
+      thinking: "拆成两层现实约束：思考 1，无真实海外工作背景时，合规境外开户门槛高、难以落地；思考 2，绕道境外仍要面对境外 20% 税负、外汇出境限额、资金回流成本，而境内溢价在买卖两端可能长期存在。联动 Q9（#12）2026-12-31 阶段结论：对小资金 10 年+ 定投，把场内溢价当短期定投噪音优于折腾开户或每日抢限额。",
+      open: "怎么算解决：拿到可验证的合规境外开户门槛、税费与换汇回流成本，对照场内/场外 QDII 实际成交价，补齐「小额常态定投 vs 大额建仓」的量化临界点与适用条件。"
+    },
+    {
       code: "Q7",
       issue: 7,
+      gitee: "IL3N36",
       tier: "layer3",
       tags: ["本土土壤", "FIRE文化"],
       title: "中国人为什么不像外国人那么热衷 FIRE？它是不是一个不太可能实现的东西？",
@@ -431,6 +462,7 @@
     {
       code: "Q8",
       issue: 8,
+      gitee: "IL3N37",
       tier: "layer3",
       tags: ["本土土壤", "下半场"],
       title: "「提前退休」在中国为什么是失败叙事，不是选择叙事？",
